@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Moonglass">
+  <rect width="960" height="540" fill="#0b0b0d"/>
+  <circle cx="480" cy="206" r="112" fill="#8b5cf6"/>
+  <circle cx="526" cy="176" r="96" fill="#0b0b0d"/>
+  <rect x="316" y="222" width="328" height="64" rx="32" fill="#1c1c22" fill-opacity=".72" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+  <rect x="326" y="232" width="104" height="44" rx="22" fill="#ececf1"/>
+  <rect x="454" y="250" width="66" height="8" rx="4" fill="#fff" fill-opacity=".55"/>
+  <rect x="546" y="250" width="66" height="8" rx="4" fill="#fff" fill-opacity=".55"/>
+  <text x="480" y="420" text-anchor="middle" font-family="Inter, 'Noto Sans', sans-serif" font-size="68" font-weight="700" letter-spacing="-1" fill="#ececf1">Moonglass</text>
+</svg>

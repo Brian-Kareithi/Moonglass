@@ -22,7 +22,7 @@ You need Jellyfin **12.0 or newer**.
 1. In Jellyfin, open **Dashboard → Plugins → Manage Repositories** and add this address:
 
    ```
-   https://raw.githubusercontent.com/Brian-Kareithi/Moonglass-/main/manifest.json
+   https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/manifest.json
    ```
 
 2. Go back to **Plugins**, find **Moonglass** and install it.

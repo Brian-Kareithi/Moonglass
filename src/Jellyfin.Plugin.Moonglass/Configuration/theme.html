@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><title>Moonglass</title></head>
+<body>
+<div id="MoonglassPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <form id="MoonglassForm">
+                <h2 class="sectionTitle">Moonglass</h2>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableTheme" /><span>Use the Moonglass theme</span></label>
+                    <div class="fieldDescription checkboxFieldDescription">Turn this off to go back to Jellyfin's own look. The home banner has its own switch.</div>
+                </div>
+                <div class="inputContainer">
+                    <label class="inputLabel" for="AccentColor">Accent colour</label>
+                    <input type="color" id="AccentColor" style="width: 72px; height: 44px; padding: 4px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: transparent; cursor: pointer;" />
+                    <div class="fieldDescription">Used for main buttons, highlights and the loading ring. The original is #8b5cf6.</div>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableLoadingStyle" /><span>Style the start-up screen</span></label>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableAdminTheme" /><span>Style the admin pages too</span></label>
+                </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="LiveTvOpensOnChannels" /><span>Open Live TV on Channels</span></label>
+                    <div class="fieldDescription checkboxFieldDescription">Anyone who picks another start page in their Home settings keeps their own choice.</div>
+                </div>
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+                <a is="emby-linkbutton" class="raised block" href="#/configurationpage?name=MoonglassBanner" style="text-align: center;"><span>Home banner settings</span></a>
+                <div class="fieldDescription" style="margin-top: 1em;">Refresh the page after saving to see the change.</div>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () {
+            var id = '8fb53770-7ec3-41e4-9826-fdb9496a27ce';
+            var switches = ['EnableTheme', 'EnableLoadingStyle', 'EnableAdminTheme', 'LiveTvOpensOnChannels'];
+            var page = document.querySelector('#MoonglassPage');
+            var field = function (name) { return page.querySelector('#' + name); };
+
+            page.addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(id).then(function (config) {
+                    switches.forEach(function (name) { field(name).checked = config[name]; });
+                    field('AccentColor').value = config.AccentColor;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            field('MoonglassForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(id).then(function (config) {
+                    switches.forEach(function (name) { config[name] = field(name).checked; });
+                    config.AccentColor = field('AccentColor').value;
+                    return ApiClient.updatePluginConfiguration(id, config);
+                }).then(Dashboard.processPluginConfigurationUpdateResult, function () {
+                    Dashboard.hideLoadingMsg();
+                    Dashboard.alert('The settings could not be saved.');
+                });
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>

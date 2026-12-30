@@ -1,6 +1,14 @@
-<p align="center"><img src="docs/logo.png" alt="Moonglass" width="480"></p>
+<div align="center">
 
-<p align="center">A dark glass theme for Jellyfin with a floating navbar, a full-width home banner and matching login, loading and admin pages.</p>
+<img src="docs/logo.png" alt="Moonglass" width="480">
+
+**A dark glass theme for Jellyfin** — a floating navbar, a full-width home banner, and matching login, loading and admin pages.
+
+[Install](#install) · [Settings](#settings) · [Screenshots](#screenshots) · [Build it yourself](#build-it-yourself) · [Credits](#credits-and-licence)
+
+</div>
+
+<br>
 
 ![The home page with the floating navbar and the banner](docs/screenshots/home.png)
 
@@ -8,12 +16,14 @@ Moonglass is a normal Jellyfin plugin. It needs no other plugins, changes none o
 
 ## What you get
 
-- **Floating navbar.** Rounded and see-through, with your libraries grouped in a capsule. On phones, a floating side menu.
-- **Home banner.** A full-width slideshow of your own library, with trailers if you want them.
-- **Clean player.** No dark blocks behind the title or the controls.
-- **Matching pages.** Login, Quick Connect, profile, settings, start-up screen and the whole admin dashboard.
-- **Flat colours.** No gradients, and an accent colour you can change.
-- **Live TV opens on Channels** instead of Programs. You can turn this off, and people can choose their own start page.
+| | |
+|---|---|
+| **Floating navbar** | Rounded and see-through, with your libraries grouped in a capsule. On phones, a floating side menu. |
+| **Home banner** | A full-width slideshow of your own library, with trailers if you want them. |
+| **Clean player** | No dark blocks behind the title or the controls. |
+| **Matching pages** | Login, Quick Connect, profile, settings, start-up screen and the whole admin dashboard. |
+| **Flat colours** | No gradients, and an accent colour you can change. |
+| **Live TV on Channels** | Opens on Channels instead of Programs by default. You can turn this off, and people can choose their own start page. |
 
 ## Install
 
@@ -30,27 +40,34 @@ You need Jellyfin **12.0 or newer**.
 
 ### Coming from another theme or banner
 
-- **Custom CSS:** clear the box in **Dashboard → Branding**, or the two themes will mix.
-- **Media Bar Enhanced:** uninstall it, because Moonglass includes it. While both are installed, Moonglass hides its own banner so you don't get two.
+- **Custom CSS** — clear the box in **Dashboard → Branding**, or the two themes will mix.
+- **Media Bar Enhanced** — uninstall it, because Moonglass includes it. While both are installed, Moonglass hides its own banner so you don't get two.
 
 ## Settings
 
-Both pages are in the dashboard's side menu, under Plugins.
+Both pages are in the dashboard's side menu, under Plugins. Refresh the browser after saving.
 
 | Page | What it changes |
 |---|---|
 | **Moonglass** | Theme on or off, accent colour, start-up screen, admin pages, Live TV start page |
 | **Moonglass banner** | What the banner shows, trailers, timing and layout |
 
-Refresh the browser after saving.
-
 ## Screenshots
 
-| | |
-|---|---|
-| ![A film's page](docs/screenshots/details.png) | ![A library page](docs/screenshots/movies.png) |
-| ![The player](docs/screenshots/player.png) | ![The login page](docs/screenshots/login.png) |
-| ![The admin dashboard](docs/screenshots/dashboard.png) | ![The Moonglass settings](docs/screenshots/settings.png) |
+<table>
+<tr>
+<td><img src="docs/screenshots/details.png" alt="A film's page"></td>
+<td><img src="docs/screenshots/movies.png" alt="A library page"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/player.png" alt="The player"></td>
+<td><img src="docs/screenshots/login.png" alt="The login page"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/dashboard.png" alt="The admin dashboard"></td>
+<td><img src="docs/screenshots/settings.png" alt="The Moonglass settings"></td>
+</tr>
+</table>
 
 <p align="center">
   <img src="docs/screenshots/phone-home.png" alt="Home on a phone" width="240">

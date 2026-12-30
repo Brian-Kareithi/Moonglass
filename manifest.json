@@ -1,0 +1,12 @@
+[
+  {
+    "guid": "8fb53770-7ec3-41e4-9826-fdb9496a27ce",
+    "name": "Moonglass",
+    "description": "A dark glass theme for Jellyfin with a floating navbar, a full-width home banner and matching login, loading and admin pages.",
+    "overview": "A dark glass theme with a floating navbar and a home banner.",
+    "owner": "Brian-Kareithi",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/Brian-Kareithi/Moonglass-/main/docs/logo.png",
+    "versions": []
+  }
+]

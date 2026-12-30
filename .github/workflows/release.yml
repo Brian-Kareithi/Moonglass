@@ -1,0 +1,42 @@
+# Push a tag such as v1.0.0.0 to publish a version. The first lines of the tag's
+# message become the "what's new" text in Jellyfin.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build the tagged version
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          git worktree add ../tagged "$TAG"
+          dotnet build ../tagged/src/Jellyfin.Plugin.Moonglass -c Release -p:Version="${TAG#v}" -o out
+          (cd out && zip -j "../moonglass_${TAG#v}.zip" Jellyfin.Plugin.Moonglass.dll)
+          git tag -l --format='%(contents:subject)%0a%(contents:body)' "$TAG" > notes.txt
+      - name: Publish the release
+        run: gh release create "$TAG" "moonglass_${TAG#v}.zip" --title "Moonglass ${TAG#v}" --notes-file notes.txt
+      - name: Add it to manifest.json
+        run: |
+          python3 tools/add_version.py "${TAG#v}" "moonglass_${TAG#v}.zip" notes.txt "$GITHUB_REPOSITORY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Add ${TAG#v} to the plugin list"
+          git push origin main

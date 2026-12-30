@@ -1,8 +1,16 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="Moonglass" width="480">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/logo-light.svg">
+  <img src="docs/logo-light.svg" alt="Moonglass" width="440">
+</picture>
 
 **A dark glass theme for Jellyfin** — a floating navbar, a full-width home banner, and matching login, loading and admin pages.
+
+[![Jellyfin](https://img.shields.io/badge/Jellyfin-12.0%2B-8b5cf6?style=flat-square&labelColor=0b0b0d)](https://jellyfin.org)
+[![Latest release](https://img.shields.io/github/v/release/Brian-Kareithi/Moonglass?style=flat-square&label=release&labelColor=0b0b0d&color=8b5cf6)](https://github.com/Brian-Kareithi/Moonglass/releases)
+[![Licence](https://img.shields.io/badge/licence-GPL--3.0-8b5cf6?style=flat-square&labelColor=0b0b0d)](LICENSE)
 
 [Install](#install) · [Settings](#settings) · [Screenshots](#screenshots) · [Build it yourself](#build-it-yourself) · [Credits](#credits-and-licence)
 
@@ -29,11 +37,12 @@ Moonglass is a normal Jellyfin plugin. It needs no other plugins, changes none o
 
 You need Jellyfin **12.0 or newer**.
 
-1. In Jellyfin, open **Dashboard → Plugins → Manage Repositories** and add this address:
+1. In Jellyfin, open **Dashboard → Plugins → Manage Repositories** and add this repository address:
 
-   ```
-   https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/manifest.json
-   ```
+   > [!TIP]
+   > ```
+   > https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/manifest.json
+   > ```
 
 2. Go back to **Plugins**, find **Moonglass** and install it.
 3. Restart Jellyfin, then refresh the page in your browser.

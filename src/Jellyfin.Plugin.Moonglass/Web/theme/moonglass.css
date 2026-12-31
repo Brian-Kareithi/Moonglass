@@ -276,3 +276,29 @@ html body:not(#_a#_b) #userProfilePage .updatePasswordForm .inputContainer { mar
   .itemDetailsGroup .label { display: flex !important; align-items: center; gap: .5em; }
   .itemDetailsGroup .label::before { content: ""; display: inline-block; flex: none; width: 4px; height: 1em; border-radius: 4px; background: var(--nb-grad); }
 }
+
+/* SKIP BUTTON (intro, recap, credits): a dark pill with the accent colour behind the arrow; light when pointed at or focused.
+   Jellyfin only removes the button once its opacity has finished fading, so the opacity transition has to stay. */
+.skip-button {
+  height: 48px; margin: 0 calc(3rem + env(safe-area-inset-right)) 0 auto !important; padding: 0 8px 0 22px !important; gap: 14px !important; box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.16) !important; border-radius: 999px !important;
+  background: rgba(16,16,21,.88) !important; color: #fff !important; box-shadow: 0 8px 28px rgba(0,0,0,.45) !important;
+  font-family: 'Inter Variable', 'Inter', sans-serif !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: -.005em; white-space: nowrap;
+  transition: opacity .2s ease-out, transform .2s ease-out, background-color .2s ease-out, color .2s ease-out !important;
+}
+.skip-button.no-transition { transition: none !important; }
+.skip-button.skip-button-hidden { transform: translateY(10px); pointer-events: none; }
+.skip-button .material-icons {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; margin: 0 !important; border-radius: 50%;
+  background: var(--nb-a1); color: var(--nb-on-accent); font-size: 20px !important;
+}
+.skip-button:focus-visible, .layout-tv .skip-button:focus { background: #ececf1 !important; color: #0b0b0d !important; outline: 3px solid var(--nb-a1) !important; outline-offset: 3px; }
+.layout-desktop .skip-button:hover { background: #ececf1 !important; color: #0b0b0d !important; }
+.skip-button:active { transform: scale(.97); }
+@media (max-width: 600px) {
+  .skip-button { height: 44px; margin-right: calc(1.6rem + env(safe-area-inset-right)) !important; padding-left: 18px !important; gap: 12px !important; font-size: 15px !important; }
+  .skip-button .material-icons { width: 28px; height: 28px; font-size: 18px !important; }
+}
+.layout-tv .skip-button { height: 60px; padding: 0 10px 0 28px !important; font-size: 20px !important; }
+.layout-tv .skip-button .material-icons { width: 40px; height: 40px; font-size: 25px !important; }
+@media (prefers-reduced-motion: reduce) { .skip-button.skip-button-hidden, .skip-button:active { transform: none; } }

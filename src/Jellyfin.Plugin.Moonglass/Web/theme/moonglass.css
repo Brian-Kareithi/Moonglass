@@ -243,21 +243,22 @@ html body:not(#_a#_b) #userProfilePage .updatePasswordForm .inputContainer { mar
 /* ITEM DETAILS PAGE: icons on the metadata row, labelled pill action buttons, and a column-based facts panel */
 .detailRibbon .itemMiscInfo { gap: 1em !important; row-gap: .35em !important; }
 .detailRibbon .itemMiscInfo .mediaInfoItem:not(:last-child)::after { content: none !important; }
-.detailRibbon .itemMiscInfo .mediaInfoItem { display: inline-flex !important; align-items: center; gap: .4em; }
-/* the year has no modifier class of its own, so it's whatever is left once every known badge is excluded */
-.detailRibbon .itemMiscInfo .mediaInfoItem:not(.mediaInfoOfficialRating):not(.mediaInfoRuntime):not(.starRatingContainer):not(.mediaInfoCriticRating):not(.endsAt):not(.mediaInfoText)::before {
+.detailRibbon .itemMiscInfo .mediaInfoItem:not(.hide) { display: inline-flex !important; align-items: center; gap: .4em; }
+/* Jellyfin gives the year and the length no class of their own: when present they are the first two plain items, in that order */
+.detailRibbon .itemMiscInfo .mediaInfoItem[class="mediaInfoItem"]:first-child::before,
+.detailRibbon .itemMiscInfo .mediaInfoItem[class="mediaInfoItem"]:first-child + .mediaInfoItem[class="mediaInfoItem"]::before {
   content: "calendar_today"; font-family: 'Material Icons'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
   font-size: .82em; color: var(--nb-muted);
 }
-.detailRibbon .itemMiscInfo .mediaInfoItem.mediaInfoRuntime::before {
-  content: "schedule"; font-family: 'Material Icons'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
-  font-size: .82em; color: var(--nb-muted);
-}
+.detailRibbon .itemMiscInfo .mediaInfoItem[class="mediaInfoItem"]:first-child + .mediaInfoItem[class="mediaInfoItem"]::before { content: "schedule"; }
 
 /* Desktop action buttons: Play and the secondary actions (favourite, mark played...) read as labelled pills; only the overflow (⋮) stays a plain icon circle */
 .layout-desktop .mainDetailButtons { gap: .6em; }
 .layout-desktop .mainDetailButtons .detailButton { margin: 0 !important; }
-.layout-desktop .detailButton.btnPlay, .layout-desktop .detailButton:not(.btnPlay):not(.btnMoreCommands) {
+/* :not(.hide), or the buttons that Jellyfin hides for this item would show up too */
+.layout-desktop .mainDetailButtons { flex-wrap: wrap; }
+.layout-desktop .detailButton:not(.btnMoreCommands):not(.hide) {
+  flex-direction: row !important; white-space: nowrap;
   width: auto !important; height: 3.1em !important; min-width: 3.1em !important;
   display: inline-flex !important; align-items: center; justify-content: center; gap: .5em;
   border-radius: 999px !important;
@@ -270,8 +271,8 @@ html body:not(#_a#_b) #userProfilePage .updatePasswordForm .inputContainer { mar
 
 /* Facts panel (director / writers / studios / genres): equal columns on wide screens instead of stacked rows */
 @media (min-width: 900px) {
-  .itemDetailsGroup { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 1.3em 1.6em !important; }
-  .itemDetailsGroup .detailsGroupItem { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: .35em !important; }
+  .itemDetailsGroup:has(.detailsGroupItem:not(.hide)) { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 1.3em 1.6em !important; }
+  .itemDetailsGroup .detailsGroupItem:not(.hide) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: .35em !important; }
   .itemDetailsGroup .label { display: flex !important; align-items: center; gap: .5em; }
   .itemDetailsGroup .label::before { content: ""; display: inline-block; flex: none; width: 4px; height: 1em; border-radius: 4px; background: var(--nb-grad); }
 }

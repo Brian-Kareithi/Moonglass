@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/docs/logo.png",
     "versions": [
       {
+        "version": "1.0.2.0",
+        "changelog": "New skip button, and fixes for the item details page",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Brian-Kareithi/Moonglass/releases/download/v1.0.2.0/moonglass_1.0.2.0.zip",
+        "checksum": "2601e81bd1a1957f1eea363395f4314e",
+        "timestamp": "2026-12-31T19:00:04Z"
+      },
+      {
         "version": "1.0.1.0",
         "changelog": "Style the item details page",
         "targetAbi": "12.0.0.0",

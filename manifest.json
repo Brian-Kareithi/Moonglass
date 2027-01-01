@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/docs/logo.png",
     "versions": [
       {
+        "version": "1.0.4.0",
+        "changelog": "Colour fixes and polish for the new themes across pages, artwork, the player and the banner settings",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Brian-Kareithi/Moonglass/releases/download/v1.0.4.0/moonglass_1.0.4.0.zip",
+        "checksum": "c7d6491d18c198890c3cb76b5b042e89",
+        "timestamp": "2027-01-01T20:28:50Z"
+      },
+      {
         "version": "1.0.3.0",
         "changelog": "The theme picked in Display settings now gets matching Moonglass colours",
         "targetAbi": "12.0.0.0",

@@ -69,25 +69,137 @@ While the accent is the original `#8b5cf6`, each theme uses a colour of its own.
 
 ## Screenshots
 
+Click any picture to see it full size.
+
+### Pages
+
 <table>
 <tr>
-<td><img src="docs/screenshots/details.png" alt="A film's page"></td>
-<td><img src="docs/screenshots/movies.png" alt="A library page"></td>
+<td width="50%"><img src="docs/screenshots/details.png" alt="A film's page"><br><sub><b>Film page</b> — the film's logo, labelled buttons, and cards for the video, audio and subtitles</sub></td>
+<td width="50%"><img src="docs/screenshots/movies.png" alt="A library page"><br><sub><b>Library</b> — sorting, filters and pages in the floating navbar, letters on the right</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/player.png" alt="The player"></td>
-<td><img src="docs/screenshots/login.png" alt="The login page"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/dashboard.png" alt="The admin dashboard"></td>
-<td><img src="docs/screenshots/settings.png" alt="The Moonglass settings"></td>
+<td width="50%"><img src="docs/screenshots/player.png" alt="The player"><br><sub><b>Player</b> — controls straight on the picture, with no dark bars</sub></td>
+<td width="50%"><img src="docs/screenshots/login.png" alt="The login page"><br><sub><b>Login</b> — one centred card, with Quick Connect below</sub></td>
 </tr>
 </table>
 
+### Themes
+
+The same page in all six of Jellyfin's themes:
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/dark-details.jpg" alt="A film's page in the Dark theme"><br><sub><b>Dark</b> — The original: near black with a violet accent.</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/light-details.jpg" alt="A film's page in the Light theme"><br><sub><b>Light</b> — Cool white glass with a violet accent.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/appletv-details.jpg" alt="A film's page in the Apple TV theme"><br><sub><b>Apple TV</b> — Silver blue with bright blue buttons.</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/blueradiance-details.jpg" alt="A film's page in the Blue Radiance theme"><br><sub><b>Blue Radiance</b> — Deep navy with a soft glow from above.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/purplehaze-details.jpg" alt="A film's page in the Purple Haze theme"><br><sub><b>Purple Haze</b> — Violet in the middle, blue at the edges, magenta buttons.</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/wmc-details.jpg" alt="A film's page in the WMC theme"><br><sub><b>WMC</b> — Windows Media Center blue, with light buttons and dark text.</sub></td>
+</tr>
+</table>
+
+Open a theme to see its library, dashboard and login page:
+
+<details>
+<summary><b>Light</b></summary>
+<br>
+
+<img src="docs/screenshots/themes/light-movies.jpg" alt="A library in the Light theme">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/light-dashboard.jpg" alt="The dashboard in the Light theme"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/light-login.jpg" alt="The login page in the Light theme"><br><sub>Login</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Apple TV</b></summary>
+<br>
+
+<img src="docs/screenshots/themes/appletv-movies.jpg" alt="A library in the Apple TV theme">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/appletv-dashboard.jpg" alt="The dashboard in the Apple TV theme"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/appletv-login.jpg" alt="The login page in the Apple TV theme"><br><sub>Login</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Blue Radiance</b></summary>
+<br>
+
+<img src="docs/screenshots/themes/blueradiance-movies.jpg" alt="A library in the Blue Radiance theme">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/blueradiance-dashboard.jpg" alt="The dashboard in the Blue Radiance theme"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/blueradiance-login.jpg" alt="The login page in the Blue Radiance theme"><br><sub>Login</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>Purple Haze</b></summary>
+<br>
+
+<img src="docs/screenshots/themes/purplehaze-movies.jpg" alt="A library in the Purple Haze theme">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/purplehaze-dashboard.jpg" alt="The dashboard in the Purple Haze theme"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/purplehaze-login.jpg" alt="The login page in the Purple Haze theme"><br><sub>Login</sub></td>
+</tr>
+</table>
+
+</details>
+
+<details>
+<summary><b>WMC</b></summary>
+<br>
+
+<img src="docs/screenshots/themes/wmc-movies.jpg" alt="A library in the WMC theme">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/themes/wmc-dashboard.jpg" alt="The dashboard in the WMC theme"><br><sub>Dashboard</sub></td>
+<td width="50%"><img src="docs/screenshots/themes/wmc-login.jpg" alt="The login page in the WMC theme"><br><sub>Login</sub></td>
+</tr>
+</table>
+
+</details>
+
+### Settings and dashboard
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/dashboard.png" alt="The admin dashboard"><br><sub><b>Dashboard</b> — cards, side menu and tables in the same style</sub></td>
+<td width="50%"><img src="docs/screenshots/choose-theme.png" alt="Choosing a theme in the Display settings"><br><sub><b>Choosing a theme</b> — in each person's Display settings</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/screenshots/settings.png" alt="The Moonglass settings"><br><sub><b>Moonglass</b> — the theme and its accent colour</sub></td>
+<td width="50%"><img src="docs/screenshots/banner-settings.png" alt="The home banner settings"><br><sub><b>Moonglass banner</b> — what the home banner shows and how</sub></td>
+</tr>
+</table>
+
+### Phone
+
 <p align="center">
-  <img src="docs/screenshots/phone-home.png" alt="Home on a phone" width="240">
-  <img src="docs/screenshots/phone-menu.png" alt="The side menu on a phone" width="240">
-  <img src="docs/screenshots/phone-profile.png" alt="The profile page on a phone" width="240">
+  <img src="docs/screenshots/phone-home.png" alt="Home on a phone" width="200">
+  <img src="docs/screenshots/phone-details.png" alt="A film's page on a phone" width="200">
+  <img src="docs/screenshots/phone-menu.png" alt="The side menu on a phone" width="200">
+  <img src="docs/screenshots/phone-profile.png" alt="The profile page on a phone" width="200">
 </p>
 
 <sub>The films shown are Blender Foundation and Blender Studio open movies, licensed under Creative Commons Attribution. Film details come from TMDB. Moonglass is not endorsed or certified by TMDB.</sub>

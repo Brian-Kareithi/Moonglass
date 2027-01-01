@@ -157,6 +157,8 @@ html.mg-admin body:not(#_a#_b) .page .raised.button-submit :is(span, .material-i
 html[data-mg]:not([data-mg="dark"]) .button-accent-flat { color: var(--nb-link) !important; }
 html[data-mg]:not([data-mg="dark"]) .jstree .jstree-clicked, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-clicked { background: rgba(var(--nb-a1-rgb),.3) !important; color: var(--nb-hi) !important; }
 html[data-mg]:not([data-mg="dark"]) .jstree .jstree-hovered, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-hovered { background: rgba(var(--nb-a1-rgb),.14) !important; color: var(--nb-hi) !important; }
+/* The dashboard follows the main theme, so its separate choice in the Display settings has no effect */
+html.mg-one-theme :is(.MuiFormControl-root:has(input[name="dashboardTheme"]), .selectContainer:has(#selectDashboardTheme)) { display: none !important; }
 /* Light themes: white pictures on buttons and device cards turn dark */
 html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) :is(img[src*="logo_SW_MINIMAL"], main img[src*="img/devices/"]) { filter: brightness(0) opacity(.75) !important; }
 /* Light themes: whatever lies over video or artwork stays white on dark (the player, the top of an item's page, the first title on the home banner) */

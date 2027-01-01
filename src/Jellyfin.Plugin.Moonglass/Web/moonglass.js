@@ -18,8 +18,10 @@
     var themeUser;
     var settled;
 
-    /* Colours follow the theme from a person's Display settings; the dashboard has its own.
-       Jellyfin says which one in html[data-theme], with two gaps that are filled here:
+    /* Colours follow the theme from a person's Display settings, on every page.
+       Jellyfin says which one in html[data-theme], with three gaps that are filled here:
+       - the dashboard and the metadata manager use a separate setting, "Server Dashboard theme", which stays
+         on its old value when the theme is changed. They get the person's own theme instead;
        - while it starts, it shows the server's default until the person's settings have loaded;
        - when nobody is signed in, it also shows the default. The theme last used in this browser is kept instead. */
     function colours(admin, user) {
@@ -33,8 +35,12 @@
 
         if (!user) {
             now = last || now;
+        } else if (admin) {
+            now = localStorage.getItem(user + '-appTheme') || last || now;
+            // Jellyfin's own colours on these pages come from this attribute.
+            if (now && root.dataset.theme !== now) { root.dataset.theme = now; }
         } else if (!settled) {
-            var chosen = localStorage.getItem(user + (admin ? '-dashboardTheme' : '-appTheme'));
+            var chosen = localStorage.getItem(user + '-appTheme');
             settled = !chosen || chosen === now;
             now = chosen || now;
         }
@@ -56,8 +62,8 @@
             off = off || (admin && options.admin !== '1');
             theme.media = off ? 'not all' : 'all';
 
-            colours(admin, user);
-            if (off) { delete root.dataset.mg; }
+            if (off) { delete root.dataset.mg; } else { colours(admin, user); }
+            root.classList.toggle('mg-one-theme', options.admin === '1');
         }
 
         // Live TV opens on Channels, unless this person has already chosen something else.

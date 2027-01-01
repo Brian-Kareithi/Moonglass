@@ -2778,8 +2778,8 @@
             }
 
             #MediaBarEnhancedConfigurationPage .jellyfin-tab-button.active {
-                background: #00a4dc !important;
-                color: var(--mb-text, #ffffff) !important;
+                background: var(--jf-palette-primary-main, #00a4dc) !important;
+                color: var(--mb-on, #ffffff) !important;
                 border-color: transparent !important;
                 box-shadow: none !important;
             }
@@ -2849,8 +2849,8 @@
 
             /* Highlighting parent settings with wrapping card */
             #MediaBarEnhancedConfigurationPage .highlight-setting-card {
-                background: rgba(0, 164, 220, 0.08) !important;
-                border-left: 4px solid #00a4dc !important;
+                background: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 8%, transparent) !important;
+                border-left: 4px solid var(--jf-palette-primary-main, #00a4dc) !important;
                 margin-left: -2em !important;
                 margin-right: -2em !important;
                 padding: 0.8em 2em 0.6em calc(2em - 4px) !important;
@@ -2884,7 +2884,7 @@
                 bottom: 0 !important;
                 left: var(--mbe-footer-left, 0px) !important;
                 right: 0 !important;
-                background: rgba(20, 20, 20, 0.95) !important;
+                background: var(--mb-panel, rgba(20, 20, 20, 0.95)) !important;
                 backdrop-filter: blur(12px) !important;
                 -webkit-backdrop-filter: blur(12px) !important;
                 border-top: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08) !important;
@@ -2941,7 +2941,7 @@
                 display: flex;
                 align-items: center;
                 gap: 0.5em;
-                color: #ff9800;
+                color: var(--mb-warn, #ff9800);
                 font-weight: 500;
                 font-size: 0.95rem;
             }
@@ -2974,8 +2974,8 @@
 
             /* Info Card/Banner */
             #MediaBarEnhancedConfigurationPage .info-banner {
-                background-color: rgba(0, 164, 220, 0.08) !important;
-                border-left: 4px solid #00a4dc !important;
+                background-color: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 8%, transparent) !important;
+                border-left: 4px solid var(--jf-palette-primary-main, #00a4dc) !important;
                 border-radius: 6px !important;
                 padding: 1em 1.2em !important;
                 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
@@ -2996,10 +2996,10 @@
             #MediaBarEnhancedConfigurationPage input[type="text"],
             #MediaBarEnhancedConfigurationPage select,
             #MediaBarEnhancedConfigurationPage textarea {
-                background-color: rgba(20, 20, 20, 0.75) !important;
+                background-color: var(--mb-field, rgba(20, 20, 20, 0.75)) !important;
                 border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.1) !important;
                 border-radius: 8px !important;
-                color: #e0e0e0 !important;
+                color: var(--mb-text, #e0e0e0) !important;
                 padding: 0.7em 0.9em !important;
                 transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s !important;
                 outline: none !important;
@@ -3009,20 +3009,20 @@
             }
 
             #MediaBarEnhancedConfigurationPage select option {
-                background-color: #202020 !important;
+                background-color: var(--mb-field, #202020) !important;
                 color: var(--mb-text, #ffffff) !important;
             }
 
             #MediaBarEnhancedConfigurationPage select option:checked {
-                background-color: #444444 !important;
+                background-color: var(--mb-hover, #444444) !important;
                 color: var(--mb-text, #ffffff) !important;
             }
 
             #MediaBarEnhancedConfigurationPage select option:hover,
             #MediaBarEnhancedConfigurationPage select option:focus,
             #MediaBarEnhancedConfigurationPage select option:active {
-                background-color: #00a4dc !important;
-                color: var(--mb-text, #ffffff) !important;
+                background-color: var(--jf-palette-primary-main, #00a4dc) !important;
+                color: var(--mb-on, #ffffff) !important;
             }
 
             #MediaBarEnhancedConfigurationPage input.emby-input:focus,
@@ -3035,9 +3035,9 @@
             #MediaBarEnhancedConfigurationPage input[type="text"]:focus,
             #MediaBarEnhancedConfigurationPage select:focus,
             #MediaBarEnhancedConfigurationPage textarea:focus {
-                border-color: #00a4dc !important;
-                box-shadow: 0 0 0 3px rgba(0, 164, 220, 0.2) !important;
-                background-color: rgba(30, 30, 30, 0.9) !important;
+                border-color: var(--jf-palette-primary-main, #00a4dc) !important;
+                box-shadow: 0 0 0 3px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 20%, transparent) !important;
+                background-color: var(--mb-field, rgba(30, 30, 30, 0.9)) !important;
             }
 
             /* Hide only the raw browser checkbox input */
@@ -3077,7 +3077,7 @@
 
             #MediaBarEnhancedConfigurationPage .checkboxContainer span {
                 font-weight: 500;
-                color: #e5e5e5;
+                color: var(--mb-text, #e5e5e5);
             }
 
             /* Indent all checkbox descriptions by 35px to match the title starting line, with a minimal top gap */
@@ -3122,9 +3122,9 @@
 
             #MediaBarEnhancedConfigurationPage #overlayImageDropzone:hover,
             #MediaBarEnhancedConfigurationPage .seasonal-dropzone:hover {
-                border-color: #00a4dc !important;
-                background: rgba(0, 164, 220, 0.05) !important;
-                box-shadow: 0 4px 15px rgba(0, 164, 220, 0.1) !important;
+                border-color: var(--jf-palette-primary-main, #00a4dc) !important;
+                background: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 5%, transparent) !important;
+                box-shadow: 0 4px 15px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 10%, transparent) !important;
             }
 
             /* Seasonal Sections list styling */

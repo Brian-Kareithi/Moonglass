@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Configuration/*.html" LogicalName="Jellyfin.Plugin.Moonglass.Configuration.%(Filename)%(Extension)" />
-    <EmbeddedResource Include="Web/**/*" LogicalName="web/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Web/**/*" LogicalName="web/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

@@ -63,7 +63,7 @@ Both pages are in the dashboard's side menu, under Plugins. Refresh the browser 
 
 ### Choosing a theme
 
-Each person picks one under **Settings → Display → Theme**, and reloads the page. The dashboard has its own choice just below, **Server Dashboard theme**. The login page keeps the theme last used in that browser.
+Each person picks one under **Settings → Display → Theme**, and reloads the page. The dashboard and the metadata manager follow it too, so Jellyfin's separate **Server Dashboard theme** setting is hidden. The login page keeps the theme last used in that browser.
 
 While the accent is the original `#8b5cf6`, each theme uses a colour of its own. Pick any other accent and all of them use it.
 

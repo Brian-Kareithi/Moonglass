@@ -158,7 +158,7 @@ html[data-mg]:not([data-mg="dark"]) .button-accent-flat { color: var(--nb-link) 
 html[data-mg]:not([data-mg="dark"]) .jstree .jstree-clicked, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-clicked { background: rgba(var(--nb-a1-rgb),.3) !important; color: var(--nb-hi) !important; }
 html[data-mg]:not([data-mg="dark"]) .jstree .jstree-hovered, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-hovered { background: rgba(var(--nb-a1-rgb),.14) !important; color: var(--nb-hi) !important; }
 /* Light themes: white pictures on buttons and device cards turn dark */
-html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) :is(.media-bar-settings-button img, main img[src*="img/devices/"]) { filter: brightness(0) opacity(.75) !important; }
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) :is(img[src*="logo_SW_MINIMAL"], main img[src*="img/devices/"]) { filter: brightness(0) opacity(.75) !important; }
 /* Light themes: whatever lies over video or artwork stays white on dark (the player, the top of an item's page, the first title on the home banner) */
 html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) body:has(#videoOsdPage:not(.hide)),
 html[data-mg]:is([data-mg="light"], [data-mg="appletv"]).layout-desktop .itemDetailPage :is(.itemBackdrop, .detailRibbon) {
@@ -296,6 +296,7 @@ html body:not(#_a#_b) #userProfilePage .updatePasswordForm .inputContainer { mar
 /* Facts panel (director / writers / studios / genres): equal columns on wide screens instead of stacked rows */
 @media (min-width: 900px) {
   .itemDetailsGroup:has(.detailsGroupItem:not(.hide)) { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; gap: 1.3em 1.6em !important; }
+  .itemDetailsGroup > :empty { display: none !important; }   /* facts this item lacks: no blank column */
   .itemDetailsGroup .detailsGroupItem:not(.hide) { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: .35em !important; }
   .itemDetailsGroup .label { display: flex !important; align-items: center; gap: .5em; }
   .itemDetailsGroup .label::before { content: ""; display: inline-block; flex: none; width: 4px; height: 1em; border-radius: 4px; background: var(--nb-grad); }

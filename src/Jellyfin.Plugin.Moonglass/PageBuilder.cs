@@ -29,6 +29,10 @@ public static partial class PageBuilder
 
         if (config.EnableTheme)
         {
+            // The colours come first, with the theme last used in this browser, so nothing starts in the wrong one.
+            head.Append("<style id=\"mg-vars\">").Append(Resource("theme/palettes.css")).Append(AccentCss(config)).Append("</style>");
+            head.Append("<script>try{document.documentElement.dataset.mg=localStorage.getItem('moonglass-theme')||'dark'}catch(e){}</script>");
+
             if (config.EnableLoadingStyle)
             {
                 // Inline, so the very first thing on screen already has the right look.
@@ -37,7 +41,10 @@ public static partial class PageBuilder
 
             // The logo's file name changes with every Jellyfin version, so it is looked up.
             var logo = Plugin.Instance?.LogoFile;
-            head.Append(CultureInfo.InvariantCulture, $"<style id=\"mg-vars\">:root{{--mg-accent:{Accent(config)}{(logo is not null && PlainPath().IsMatch(folder + logo) ? $";--mg-logo:url({folder}{logo})" : string.Empty)}}}</style>");
+            if (logo is not null && PlainPath().IsMatch(folder + logo))
+            {
+                head.Append(CultureInfo.InvariantCulture, $"<style id=\"mg-logo\">:root{{--mg-logo:url({folder}{logo})}}</style>");
+            }
 
             // At the end of the body, so it wins over the styles Jellyfin loads later in the head.
             body.Append(CultureInfo.InvariantCulture, $"<link id=\"mg-theme\" rel=\"stylesheet\" href=\"../Moonglass/theme.css?v={version}\">");
@@ -54,12 +61,22 @@ public static partial class PageBuilder
         return InsertBefore(InsertBefore(page, "</head>", head.ToString()), "</body>", body.ToString());
     }
 
-    public static string ThemeCss()
+    public static string ThemeCss() => Resource("theme/nebula.css") + "\n" + Resource("theme/moonglass.css") + "\n" + AccentCss(Config);
+
+    /// <summary>The accent colour. The original one is for Dark only, because the other themes have their own; a chosen one is for all of them.</summary>
+    private static string AccentCss(PluginConfiguration config)
     {
-        var accent = Accent(Config);
-        var rgb = string.Join(',', Enumerable.Range(0, 3).Select(i => Convert.ToInt32(accent.Substring(1 + (i * 2), 2), 16)));
-        return Resource("theme/nebula.css") + "\n" + Resource("theme/moonglass.css")
-            + $"\n:root {{ --nb-a1: {accent}; --nb-a1-rgb: {rgb}; }}\n";
+        var accent = Accent(config);
+        var rgb = Enumerable.Range(0, 3).Select(i => Convert.ToInt32(accent.Substring(1 + (i * 2), 2), 16)).ToArray();
+        var colours = $"--nb-a1: {accent}; --nb-a1-rgb: {string.Join(',', rgb)};";
+        if (accent.Equals(DefaultAccent, StringComparison.OrdinalIgnoreCase))
+        {
+            return $":root {{ {colours} }}\n";
+        }
+
+        // Dark text on a bright accent, white on any other.
+        var bright = ((rgb[0] * 299) + (rgb[1] * 587) + (rgb[2] * 114)) / 1000 > 160;
+        return $":root, html[data-mg][data-mg] {{ {colours} --nb-on-accent: {(bright ? "#0b0b0d" : "#fff")}; --nb-link: color-mix(in srgb, {accent} 45%, var(--nb-hi)); }}\n";
     }
 
     /// <summary>Opens a file from the Web folder that is packed inside the plugin.</summary>

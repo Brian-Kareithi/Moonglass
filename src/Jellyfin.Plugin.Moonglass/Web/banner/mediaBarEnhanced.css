@@ -2449,19 +2449,19 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
 .media-bar-settings-popup {
   position: fixed;
   z-index: 10000;
-  background: rgba(22, 22, 22, 0.82);
+  background: var(--mb-panel, rgba(22, 22, 22, 0.82));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 1.6em 1.8em;
   border-radius: 1.2em;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
   width: 480px;
   height: 700px;
   max-width: calc(100vw - 2.5rem);
   max-height: calc(100vh - 38px);
-  color: #fff;
+  color: var(--mb-text, #fff);
   box-sizing: border-box;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.1);
   display: flex;
   flex-direction: column;
 }
@@ -2472,14 +2472,14 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
   grid-template-columns: repeat(2, 1fr);
   gap: 0.4em;
   margin-bottom: 1em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
   padding-bottom: 0.6em;
 }
 
 .media-bar-client-tab {
   background: transparent;
   border: none;
-  color: #888888;
+  color: var(--mb-muted, #888888);
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 600;
@@ -2504,13 +2504,13 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
 }
 
 .media-bar-client-tab:hover {
-  color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--mb-text, #ffffff);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.05);
 }
 
 .media-bar-client-tab.active {
-  color: #ffffff;
-  background-color: #00a4dc;
+  color: var(--mb-text, #ffffff);
+  background-color: var(--jf-palette-primary-main, #00a4dc);
 }
 
 /* Mobile responsive layout for client settings tabs */
@@ -2554,7 +2554,7 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
   gap: 12px;
   margin-top: 0;
   margin-bottom: 1.2em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
   padding-bottom: 0.8em;
   padding-right: 32px;
 }
@@ -2569,7 +2569,7 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
   font-size: 1.15rem;
   font-weight: 500;
   line-height: 1.2;
-  color: #fff;
+  color: var(--mb-text, #fff);
 }
 
 /* Header Settings Button Styling */
@@ -2596,15 +2596,15 @@ body.media-bar-no-bottom-gradient .gradient-overlay {
 
 /* Jellyfin 10.11.x Blue Hover */
 .media-bar-settings-button:hover {
-  background-color: rgba(0, 164, 220, 0.2) !important;
-  color: #00a4dc !important;
+  background-color: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 20%, transparent) !important;
+  color: var(--jf-palette-primary-main, #00a4dc) !important;
   border-radius: 50% !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .media-bar-settings-button:hover:not(:disabled) {
-    background-color: rgba(0, 164, 220, 0.2) !important;
-    color: #00a4dc !important;
+    background-color: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 20%, transparent) !important;
+    color: var(--jf-palette-primary-main, #00a4dc) !important;
   }
 }
 
@@ -2650,7 +2650,7 @@ body.jellyfin-v12 .media-bar-settings-button {
 }
 
 .media-bar-usermenu-item:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08) !important;
   background-color: rgba(var(--jf-palette-action-activeChannel, 255 255 255) / var(--jf-palette-action-hoverOpacity, 0.08)) !important;
 }
 
@@ -2683,7 +2683,7 @@ body.jellyfin-v12 .media-bar-settings-button {
 
 body.jellyfin-v12 .media-bar-settings-button:hover {
   color: inherit !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08) !important;
   background-color: rgba(var(--jf-palette-action-activeChannel, 255 255 255) / var(--jf-palette-action-hoverOpacity, 0.08)) !important;
   border-radius: 50% !important;
 }
@@ -2724,11 +2724,11 @@ body.jellyfin-v12 .media-bar-settings-button:hover {
   letter-spacing: 0.06em;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #00a4dc;
+  color: var(--jf-palette-primary-main, #00a4dc);
   margin-top: 0.8em;
   margin-bottom: 0.2em;
   padding-bottom: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.04);
 }
 
 /* Toggle switch design */
@@ -2749,11 +2749,11 @@ body.jellyfin-v12 .media-bar-settings-button:hover {
 .media-bar-toggle-label {
   font-weight: 500;
   font-size: 0.92rem;
-  color: #f0f0f0;
+  color: var(--mb-text, #f0f0f0);
 }
 
 .media-bar-toggle-desc {
-  color: #9c9c9c;
+  color: var(--mb-muted, #9c9c9c);
   font-size: 0.8rem;
   margin-top: 0.15em;
   line-height: 1.35;
@@ -2781,8 +2781,8 @@ body.jellyfin-v12 .media-bar-settings-button:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.12);
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.05);
   transition: .25s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 24px;
 }
@@ -2801,7 +2801,7 @@ body.jellyfin-v12 .media-bar-settings-button:hover {
 }
 
 .media-bar-switch input:checked+.media-bar-slider {
-  background-color: #00a4dc;
+  background-color: var(--jf-palette-primary-main, #00a4dc);
 }
 
 .media-bar-switch input:checked+.media-bar-slider:before {
@@ -2825,19 +2825,19 @@ body.jellyfin-v12 .media-bar-settings-button:hover {
 .media-bar-select-label {
   font-weight: 500;
   font-size: 0.9rem;
-  color: #e0e0e0;
+  color: var(--mb-text, #e0e0e0);
 }
 
 .media-bar-select-desc {
-  color: #9c9c9c;
+  color: var(--mb-muted, #9c9c9c);
   font-size: 0.8rem;
   line-height: 1.3;
 }
 
 select.media-bar-select {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.05) !important;
+  color: var(--mb-text, #ffffff) !important;
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.12) !important;
   padding: 0.6em 0.8em !important;
   border-radius: 6px !important;
   outline: none !important;
@@ -2850,14 +2850,14 @@ select.media-bar-select {
 }
 
 select.media-bar-select:focus {
-  border-color: #00a4dc !important;
-  box-shadow: 0 0 0 3px rgba(0, 164, 220, 0.2);
-  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--jf-palette-primary-main, #00a4dc) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 20%, transparent);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08) !important;
 }
 
 select.media-bar-select option {
-  background-color: #202020 !important;
-  color: #ffffff !important;
+  background-color: var(--mb-panel, #202020) !important;
+  color: var(--mb-text, #ffffff) !important;
 }
 
 /* Custom DOM Dropdown (avoids native <select> popup freezes in Qt6/QtWebEngine) */
@@ -2873,9 +2873,9 @@ select.media-bar-select option {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.05);
+  color: var(--mb-text, #ffffff);
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.12);
   padding: 0.6em 0.8em;
   border-radius: 6px;
   outline: none;
@@ -2888,15 +2888,15 @@ select.media-bar-select option {
 }
 
 .media-bar-custom-select-trigger:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
+  border-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.22);
 }
 
 .media-bar-custom-select-trigger:focus,
 .media-bar-custom-select.open .media-bar-custom-select-trigger {
-  border-color: #00a4dc;
-  box-shadow: 0 0 0 3px rgba(0, 164, 220, 0.2);
-  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--jf-palette-primary-main, #00a4dc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 20%, transparent);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
 }
 
 .media-bar-custom-select-value {
@@ -2909,22 +2909,22 @@ select.media-bar-select option {
 .media-bar-custom-select-arrow {
   width: 18px;
   height: 18px;
-  fill: rgba(255, 255, 255, 0.7);
+  fill: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.7);
   flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
 .media-bar-custom-select.open .media-bar-custom-select-arrow {
   transform: rotate(180deg);
-  fill: #00a4dc;
+  fill: var(--jf-palette-primary-main, #00a4dc);
 }
 
 .media-bar-custom-select-menu {
   display: none;
   position: absolute;
   z-index: 20010;
-  background: rgba(28, 28, 28, 0.98);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--mb-panel, rgba(28, 28, 28, 0.98));
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.14);
   border-radius: 8px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   overflow-y: auto;
@@ -2942,7 +2942,7 @@ select.media-bar-select option {
   width: 100%;
   background: transparent;
   border: none;
-  color: #e5e5e5;
+  color: var(--mb-text, #e5e5e5);
   padding: 0.55em 0.75em;
   border-radius: 5px;
   font-size: 0.86rem;
@@ -2956,19 +2956,19 @@ select.media-bar-select option {
 
 .media-bar-custom-select-option:hover,
 .media-bar-custom-select-option:focus {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.1);
+  color: var(--mb-text, #ffffff);
 }
 
 .media-bar-custom-select-option.selected {
-  background-color: rgba(0, 164, 220, 0.25);
-  color: #ffffff;
+  background-color: color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 25%, transparent);
+  color: var(--mb-text, #ffffff);
   font-weight: 600;
 }
 
 .media-bar-custom-select-option.selected:hover,
 .media-bar-custom-select-option.selected:focus {
-  background-color: #00a4dc;
+  background-color: var(--jf-palette-primary-main, #00a4dc);
 }
 
 .media-bar-custom-select-menu::-webkit-scrollbar {
@@ -2980,7 +2980,7 @@ select.media-bar-select option {
 }
 
 .media-bar-custom-select-menu::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.2);
   border-radius: 3px;
 }
 
@@ -3000,7 +3000,7 @@ select.media-bar-select option {
   appearance: none;
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(to right, #00a4dc 0%, #00a4dc var(--volume-percent, 40%), rgba(255, 255, 255, 0.2) var(--volume-percent, 40%), rgba(255, 255, 255, 0.2) 100%);
+  background: linear-gradient(to right, #00a4dc 0%, #00a4dc var(--volume-percent, 40%), rgba(var(--nb-hi-rgb, 255, 255, 255), 0.2) var(--volume-percent, 40%), rgba(var(--nb-hi-rgb, 255, 255, 255), 0.2) 100%);
   outline: none;
   cursor: pointer;
   transition: background 0.05s linear;
@@ -3009,7 +3009,7 @@ select.media-bar-select option {
 }
 
 .media-bar-volume-modal-slider:focus {
-  box-shadow: 0 0 0 2px rgba(0, 164, 220, 0.4);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 40%, transparent);
 }
 
 :is(.layout-tv, .media-bar-tv-mode) .media-bar-volume-modal-slider:focus {
@@ -3024,7 +3024,7 @@ select.media-bar-select option {
   height: 16px;
   border-radius: 50%;
   background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 4px rgba(0, 164, 220, 0.8);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 4px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 80%, transparent);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
@@ -3040,7 +3040,7 @@ select.media-bar-select option {
   border-radius: 50%;
   background: #ffffff;
   border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 4px rgba(0, 164, 220, 0.8);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 4px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 80%, transparent);
   cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
@@ -3053,7 +3053,7 @@ select.media-bar-select option {
 .media-bar-volume-badge {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #00a4dc;
+  color: var(--jf-palette-primary-main, #00a4dc);
   min-width: 44px;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -3072,7 +3072,7 @@ select.media-bar-select option {
 .media-bar-btn {
   background: transparent;
   border: none;
-  color: #fff;
+  color: var(--mb-text, #fff);
   cursor: pointer;
   padding: 0.6em 1.2em;
   font-size: 0.88rem;
@@ -3087,17 +3087,17 @@ select.media-bar-select option {
 }
 
 .media-bar-btn-cancel {
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.06);
+  border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.05);
 }
 
 .media-bar-btn-cancel:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.12);
 }
 
 .media-bar-btn-submit {
   background: linear-gradient(135deg, #00a4dc, #0084b0);
-  box-shadow: 0 4px 12px rgba(0, 164, 220, 0.25);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--jf-palette-primary-main, #00a4dc) 25%, transparent);
 }
 
 .media-bar-btn-submit:hover {
@@ -3107,10 +3107,10 @@ select.media-bar-select option {
 /* Footer layout */
 .media-bar-settings-footer {
   margin-top: 1.5em;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255), 0.08);
   padding-top: 0.8em;
   font-size: 0.78rem;
-  color: #888;
+  color: var(--mb-muted, #888);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -3129,13 +3129,13 @@ select.media-bar-select option {
 
 .media-bar-settings-popup::-webkit-scrollbar-thumb,
 .media-bar-settings-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.15);
   border-radius: 3px;
 }
 
 .media-bar-settings-popup::-webkit-scrollbar-thumb:hover,
 .media-bar-settings-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.3);
 }
 
 /* Close button for client settings popup */
@@ -3145,7 +3145,7 @@ select.media-bar-select option {
   right: 12px;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.6);
   font-size: 24px;
   font-weight: 300;
   line-height: 1;
@@ -3162,17 +3162,17 @@ select.media-bar-select option {
 }
 
 .media-bar-settings-close-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.1);
+  color: var(--mb-text, #fff);
 }
 
 .media-bar-settings-close-button:active {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(var(--nb-hi-rgb, 255, 255, 255), 0.2);
 }
 
 /* GitHub link styling in settings popup */
 .media-bar-settings-popup a.media-bar-github-link {
-  color: #00a4dc !important;
+  color: var(--jf-palette-primary-main, #00a4dc) !important;
   text-decoration: none;
   display: flex;
   align-items: center;

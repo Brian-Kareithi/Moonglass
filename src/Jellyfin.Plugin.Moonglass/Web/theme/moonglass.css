@@ -9,18 +9,18 @@ body::before { background: none !important; }
 .programCell-active { background: rgba(var(--nb-a1-rgb),.2) !important; }
 .listItem:hover, .trackSelections .selectContainer:hover,
 .vertical-list .listItem.listItem-largeImage:hover { background: rgba(var(--nb-a1-rgb),.1) !important; }
-.trackSelections .selectContainer { background: rgba(255,255,255,.04); }
-.vertical-list .listItem.listItem-largeImage { background: rgba(255,255,255,.03) !important; }
+.trackSelections .selectContainer { background: rgba(var(--nb-hi-rgb),.04); }
+.vertical-list .listItem.listItem-largeImage { background: rgba(var(--nb-hi-rgb),.03) !important; }
 .squareCard .visualCardBox .cardContent { background: rgba(var(--nb-a1-rgb),.08) !important; }
 #loginPage, .loginPage { background: var(--nb-bg) !important; }
 html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .itemDetailPage .itemBackdrop { background: var(--nb-surface) !important; }
 html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .itemDetailPage .itemBackdrop::after { background-image: none !important; }
 /* even dark layers that keep text readable */
-.backgroundContainer.withBackdrop { background: rgba(11,11,13,.78) !important; }
+.backgroundContainer.withBackdrop { background: rgba(var(--nb-bg-rgb),var(--nb-veil-page)) !important; }
 .cardOverlayContainer { background: rgba(0,0,0,.45) !important; }
 .overflowBackdropCard .cardScalable::before, .backdropCard .cardScalable::before { inset: 0 !important; border-radius: var(--nb-radius) !important; background: rgba(0,0,0,.18) !important; }
 .layout-desktop .detailRibbon, .layout-mobile .detailRibbon { background: transparent !important; }
-.itemDetailPage .itemBackdrop { box-shadow: inset 0 0 0 100vmax rgba(11,11,13,.55) !important; }
+.itemDetailPage .itemBackdrop { box-shadow: inset 0 0 0 100vmax rgba(var(--nb-bg-rgb),var(--nb-veil-item)) !important; }
 .layout-mobile .itemBackdrop::before { background: none !important; }
 .nbHero-shade { background: rgba(11,11,13,.5) !important; }
 /* Media Bar plugin (home banner) */
@@ -38,8 +38,8 @@ body:has(#videoOsdPage) header.MuiAppBar-root svg { filter: drop-shadow(0 1px 3p
 /* top bar: a floating, rounded, see-through bar */
 body:not(:has(#videoOsdPage)):not(:has(.MuiDrawer-docked)) header.MuiAppBar-root {
   top: 10px !important; left: 12px !important; right: 12px !important; width: auto !important; margin: 0 !important;
-  border: 1px solid rgba(255,255,255,.1) !important; border-radius: 20px !important;
-  background: rgba(14,14,18,.38) !important; box-shadow: 0 8px 28px rgba(0,0,0,.35) !important;
+  border: 1px solid rgba(var(--nb-hi-rgb),.1) !important; border-radius: 20px !important;
+  background: rgba(var(--nb-bar-rgb),var(--nb-bar-a)) !important; box-shadow: 0 8px 28px rgba(0,0,0,calc(.35 * var(--nb-shade))) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important;
 }
 /* leave room for the gap above the floating bar */
@@ -62,12 +62,12 @@ html.mg-admin main .MuiTableCell-head { background-color: var(--nb-surface-2) !i
 html.mg-admin main .MuiTableCell-root { border-color: var(--nb-line) !important; }
 html.mg-admin main .MuiTableBody-root .MuiTableRow-root:hover { background-color: rgba(var(--nb-a1-rgb),.08) !important; }
 /* blue details become the theme's purple */
-html.mg-admin main .MuiAvatar-colorDefault { background-color: rgba(var(--nb-a1-rgb),.2) !important; color: #cbb8ff !important; }
-html.mg-admin .MuiAvatar-root:has(> svg) { background-color: rgba(var(--nb-a1-rgb),.32) !important; color: #fff !important; }
+html.mg-admin main .MuiAvatar-colorDefault { background-color: rgba(var(--nb-a1-rgb),.2) !important; color: var(--nb-link) !important; }
+html.mg-admin .MuiAvatar-root:has(> svg) { background-color: rgba(var(--nb-a1-rgb),.32) !important; color: var(--nb-hi) !important; }
 html.mg-admin main .MuiChip-root .MuiChip-label { color: var(--nb-text) !important; }
 html.mg-admin main .MuiChip-colorInfo, html.mg-admin main .MuiChip-colorDefault { background: rgba(var(--nb-a1-rgb),.2) !important; }
-html.mg-admin main .MuiToggleButton-root.Mui-selected { background: rgba(var(--nb-a1-rgb),.3) !important; color: #fff !important; }
-html.mg-admin main .MuiLinearProgress-root, html.mg-admin main .MuiLinearProgress-dashed { background: rgba(255,255,255,.1) !important; }
+html.mg-admin main .MuiToggleButton-root.Mui-selected { background: rgba(var(--nb-a1-rgb),.3) !important; color: var(--nb-hi) !important; }
+html.mg-admin main .MuiLinearProgress-root, html.mg-admin main .MuiLinearProgress-dashed { background: rgba(var(--nb-hi-rgb),.1) !important; }
 html.mg-admin .Mui-ToolbarDropZone { background: rgba(var(--nb-a1-rgb),.1) !important; border-color: rgb(var(--nb-a1-rgb)) !important; }
 html.mg-admin .appfooter { background: transparent !important; }
 /* user cards were cut off at the bottom */
@@ -77,8 +77,8 @@ html.mg-admin .userProfilesPage .cardBox { height: auto !important; margin-botto
 html.mg-admin .MuiDrawer-docked .MuiDrawer-paper { background: var(--nb-surface) !important; }
 html.mg-admin body:has(.MuiDrawer-docked) header.MuiAppBar-root {
   top: 10px !important; left: 252px !important; right: 12px !important; width: auto !important; margin: 0 !important;
-  border: 1px solid rgba(255,255,255,.1) !important; border-radius: 20px !important; background: rgba(14,14,18,.38) !important;
-  box-shadow: 0 8px 28px rgba(0,0,0,.35) !important; -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1px solid rgba(var(--nb-hi-rgb),.1) !important; border-radius: 20px !important; background: rgba(var(--nb-bar-rgb),var(--nb-bar-a)) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,calc(.35 * var(--nb-shade))) !important; -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important;
 }
 html.mg-admin .MuiFormHelperText-root, html.mg-admin .MuiChip-label { font-family: 'Inter Variable', 'Inter', sans-serif !important; }
 /* metadata page: its side list starts below the floating bar */
@@ -89,7 +89,7 @@ html.mg-admin .MuiTypography-h1 { font-weight: 700 !important; letter-spacing: -
 html.mg-admin main .MuiInputBase-root { border-radius: 12px !important; }
 /* plugin settings pages */
 html.mg-admin .page.mainAnimatedPage { overflow-x: clip; }
-html.mg-admin body:not(#_a#_b) .jellyfin-tab-button.active { background: var(--nb-a1) !important; border-color: transparent !important; color: #fff !important; }
+html.mg-admin body:not(#_a#_b) .jellyfin-tab-button.active { background: var(--nb-a1) !important; border-color: transparent !important; color: var(--nb-on-accent) !important; }
 html.mg-admin body:not(#_a#_b) .highlight-setting-card { background: rgba(var(--nb-a1-rgb),.12) !important; border-color: var(--nb-a1) !important; }
 html.mg-admin .page [style*="00a4dc"], html.mg-admin .page .sectionTitle .material-icons { color: var(--nb-a1) !important; }
 html.mg-admin body:not(#_a#_b) .page.mainAnimatedPage.pluginConfigurationPage { width: auto !important; max-width: none !important; right: 0 !important; }   /* one plugin forces 100% and ends up 230px too wide */
@@ -100,7 +100,7 @@ html body:not(#_a#_b) :is(#loginPage, #selectServerPage, #forgotPasswordPage, #f
   position: fixed !important; inset: 0 !important; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 24px 16px !important; box-sizing: border-box;
   display: flex !important; flex-direction: column; overflow-y: auto !important; background: var(--nb-bg) !important;
 }
-html body:not(#_a#_b) #loginPage:not(.hide) { background: rgba(11,11,13,.82) !important; }   /* the poster collage shows faintly behind */
+html body:not(#_a#_b) #loginPage:not(.hide) { background: rgba(var(--nb-bg-rgb),var(--nb-veil-login)) !important; }   /* the poster collage shows faintly behind */
 html body:not(#_a#_b) :is(#loginPage, #selectServerPage, #forgotPasswordPage, #forgotPasswordPinPage, .page:has(.addServerForm)) > div {
   width: 100% !important; max-width: 420px !important; margin: auto !important; padding: 0 !important; box-sizing: border-box; animation: mg-rise .45s cubic-bezier(.2,.7,.2,1) both;
 }
@@ -111,8 +111,8 @@ html body:not(#_a#_b) #selectServerPage > div { max-width: 760px !important; }
 }
 html body:not(#_a#_b) :is(#loginPage .manualLoginForm, .addServerForm, .forgotPasswordForm, #forgotPasswordPinPage form) {
   width: 100% !important; max-width: none !important; margin: 0 !important; padding: 28px !important; box-sizing: border-box;
-  background: rgba(20,20,24,.72) !important; border: 1px solid rgba(255,255,255,.09) !important; border-radius: 22px !important;
-  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,.5) !important;
+  background: rgba(var(--nb-pane-rgb),.72) !important; border: 1px solid rgba(var(--nb-hi-rgb),.09) !important; border-radius: 22px !important;
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); box-shadow: 0 24px 70px rgba(0,0,0,calc(.5 * var(--nb-shade))) !important;
 }
 :is(.addServerForm, .forgotPasswordForm, #forgotPasswordPinPage form) h1, #loginPage h1 { margin: 0 0 20px !important; font-size: 1.35em !important; font-weight: 700 !important; letter-spacing: -.02em; text-align: center; }
 :is(.addServerForm, .forgotPasswordForm, #forgotPasswordPinPage form) .emby-input { height: 3em; padding-left: 1em !important; border-radius: 12px !important; }
@@ -128,7 +128,7 @@ html body:not(#_a#_b) #loginPage .readOnlyContent { max-width: none !important; 
 @keyframes mg-rise { from { opacity: 0; transform: translateY(12px); } }
 
 /* LOADING: one thin ring instead of the big blue-style spinner */
-.docspinner.mdl-spinner { width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px !important; box-sizing: border-box; border: 3px solid rgba(255,255,255,.1); border-top-color: var(--nb-a1); border-radius: 50%; }
+.docspinner.mdl-spinner { width: 44px !important; height: 44px !important; margin: -22px 0 0 -22px !important; box-sizing: border-box; border: 3px solid rgba(var(--nb-hi-rgb),.1); border-top-color: var(--nb-a1); border-radius: 50%; }
 .docspinner.mdlSpinnerActive { animation: mg-spin .85s linear infinite, mg-in .3s ease both !important; }
 .docspinner .mdl-spinner__layer { display: none !important; }
 .MuiCircularProgress-root { color: var(--nb-a1) !important; }
@@ -140,38 +140,46 @@ html body:not(#_a#_b) #loginPage .readOnlyContent { max-width: none !important; 
   :is(#loginPage, #selectServerPage, #forgotPasswordPage, #forgotPasswordPinPage, .page:has(.addServerForm)) > div { animation: none !important; }
 }
 body:has(.page:not(.hide) .addServerForm) header.MuiAppBar-root { display: none !important; }
-html body:not(#_a#_b) .forgotPasswordForm button[type="submit"], html body:not(#_a#_b) #forgotPasswordPinPage button[type="submit"] { background: var(--nb-a1) !important; color: #fff !important; }
+html body:not(#_a#_b) .forgotPasswordForm button[type="submit"], html body:not(#_a#_b) #forgotPasswordPinPage button[type="submit"] { background: var(--nb-a1) !important; color: var(--nb-on-accent) !important; }
 #selectServerPage .card { margin: 0 !important; }
 #selectServerPage .cardBox { margin-left: 9px !important; margin-right: 9px !important; }
 
 /* NAVBAR BUTTONS: capsule groups on PC, plain and quiet on phones. Never on the player. */
-body { --nv-strip: rgba(255,255,255,.055); }
-body:has(.homePage:not(.hide)) { --nv-strip: rgba(0,0,0,.3); }
+/* Themes with a glow behind the page, and light themes over video */
+html[data-mg]:not([data-mg="dark"]) .backgroundContainer:not(.backgroundContainer-transparent):not(.withBackdrop) { background: var(--nb-art, none), var(--nb-bg) !important; }
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) body:has(#videoOsdPage:not(.hide)) {
+  --nb-scheme: dark; --nb-text: #ececf1; --nb-soft: #c9c9d2; --nb-muted: #b4b4c0; --nb-hi: #fff; --nb-hi-rgb: 255,255,255; --nb-line: rgba(255,255,255,.07);
+  --nb-bg: #0b0b0d; --nb-bg-rgb: 11,11,13; --nb-surface: #141418; --nb-surface-2: #1c1c22; --nb-surface-3: #26262e; --nb-pane-rgb: 20,20,26; --nb-bar-rgb: 14,14,18;
+  --nb-glass: rgba(28,28,34,.62); --nb-shade: 1; --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24; color: var(--nb-text);
+}
+
+body { --nv-strip: var(--nb-strip); }
+body:has(.homePage:not(.hide)) { --nv-strip: var(--nb-strip-home); }
 body:has(#videoOsdPage) { --nv-strip: transparent; }
 /* text and icons bright enough to read over the banner */
 html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(a, button):not(:first-child) {
   height: 34px !important; min-height: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 999px !important;
-  font-family: 'Inter Variable', 'Inter', sans-serif !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; color: rgba(255,255,255,.8) !important; background: transparent !important; box-shadow: none !important;
+  font-family: 'Inter Variable', 'Inter', sans-serif !important; font-size: 14px !important; font-weight: 500 !important; letter-spacing: 0 !important; color: rgba(var(--nb-hi-rgb),.8) !important; background: transparent !important; box-shadow: none !important;
   transition: color .18s ease, background-color .18s ease !important;
 }
-html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(a, button):not(:first-child):hover { color: #fff !important; background: rgba(255,255,255,.1) !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(a, button):not(:first-child):hover { color: var(--nb-hi) !important; background: rgba(var(--nb-hi-rgb),.1) !important; }
 html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-textPrimary:not(:first-child),
-html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-textPrimary:not(:first-child):hover { color: #0b0b0d !important; background: #ececf1 !important; font-weight: 600 !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > .MuiButton-textPrimary:not(:first-child):hover { color: var(--nb-bg) !important; background: var(--nb-text) !important; font-weight: 600 !important; }
 /* words only: no icon before a library name (the arrow after More stays) */
 html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:not(:first-child) > .MuiButton-startIcon { display: none !important; }
 html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > button > .MuiButton-endIcon { margin: 0 -6px 0 0 !important; color: inherit !important; }
-html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:first-child { font-weight: 700 !important; color: #fff !important; margin-right: 10px !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > a:first-child { font-weight: 700 !important; color: var(--nb-hi) !important; margin-right: 10px !important; }
 /* profile picture: a thin light ring */
-html body:not(#_a#_b) header.MuiAppBar-root .MuiAvatar-root { box-shadow: 0 0 0 1px rgba(255,255,255,.3) !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiAvatar-root { box-shadow: 0 0 0 1px rgba(var(--nb-hi-rgb),.3) !important; }
 /* round icon buttons */
-html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root:not([aria-controls="app-user-menu"]) { color: rgba(255,255,255,.76) !important; border-radius: 50% !important; transition: color .18s ease, background-color .18s ease !important; }
-html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root:not([aria-controls="app-user-menu"]):hover { color: #fff !important; background: rgba(255,255,255,.12) !important; }
-html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root.Mui-disabled { color: rgba(255,255,255,.35) !important; }
-html body:not(#_a#_b) header.MuiAppBar-root :is(a, button):focus-visible { outline: 2px solid color-mix(in srgb, var(--nb-a1) 72%, #fff) !important; outline-offset: -2px; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root:not([aria-controls="app-user-menu"]) { color: rgba(var(--nb-hi-rgb),.76) !important; border-radius: 50% !important; transition: color .18s ease, background-color .18s ease !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root:not([aria-controls="app-user-menu"]):hover { color: var(--nb-hi) !important; background: rgba(var(--nb-hi-rgb),.12) !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiIconButton-root.Mui-disabled { color: rgba(var(--nb-hi-rgb),.35) !important; }
+html body:not(#_a#_b) header.MuiAppBar-root :is(a, button):focus-visible { outline: 2px solid color-mix(in srgb, var(--nb-a1) 72%, var(--nb-hi)) !important; outline-offset: -2px; }
 
-html body:not(#_a#_b) header.MuiAppBar-root .MuiButtonGroup-text .MuiButton-text:not(.Mui-disabled) { color: rgba(255,255,255,.76) !important; border: 0 !important; }
-html body:not(#_a#_b) header.MuiAppBar-root .MuiButtonGroup-text .MuiButton-text:not(.Mui-disabled):hover { color: #fff !important; background: rgba(255,255,255,.12) !important; }
-html body:not(#_a#_b) header.MuiAppBar-root [aria-controls="library-view-menu"] { color: #ececf1 !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiButtonGroup-text .MuiButton-text:not(.Mui-disabled) { color: rgba(var(--nb-hi-rgb),.76) !important; border: 0 !important; }
+html body:not(#_a#_b) header.MuiAppBar-root .MuiButtonGroup-text .MuiButton-text:not(.Mui-disabled):hover { color: var(--nb-hi) !important; background: rgba(var(--nb-hi-rgb),.12) !important; }
+html body:not(#_a#_b) header.MuiAppBar-root [aria-controls="library-view-menu"] { color: var(--nb-text) !important; }
 html body:not(#_a#_b) header.MuiAppBar-root [aria-controls="library-view-menu"] .MuiTypography-root { font-size: 20px !important; font-weight: 600 !important; }
 @media (min-width: 900px) {
   /* one dark strip behind the library names; it starts after the server name, whatever its length */
@@ -195,16 +203,16 @@ html body:not(#_a#_b) header.MuiAppBar-root [aria-controls="library-view-menu"] 
 /* PHONE MENU: a floating rounded panel; the open page has a purple icon and a dot */
 html body:not(#_a#_b) .MuiDrawer-modal > .MuiDrawer-paper {
   left: 10px !important; top: 10px !important; bottom: 10px !important; height: auto !important; max-height: none !important; width: min(280px, calc(100vw - 60px)) !important; box-sizing: border-box !important;
-  border: 1px solid rgba(255,255,255,.12) !important; border-radius: 20px !important; background: rgba(16,16,21,.94) !important; box-shadow: 0 12px 40px rgba(0,0,0,.5) !important;
+  border: 1px solid rgba(var(--nb-hi-rgb),.12) !important; border-radius: 20px !important; background: rgba(var(--nb-pane-rgb),.94) !important; box-shadow: 0 12px 40px rgba(0,0,0,calc(.5 * var(--nb-shade))) !important;
 }
 html body:not(#_a#_b) .MuiDrawer-modal .MuiDrawer-paper > .MuiBox-root { width: 100% !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemButton-root { min-height: 46px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgba(255,255,255,.8) !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemButton-root:active { background: rgba(255,255,255,.08) !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemIcon-root { color: rgba(255,255,255,.58) !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected { color: #fff !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected .MuiListItemIcon-root { color: color-mix(in srgb, var(--nb-a1) 72%, #fff) !important; }
+html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemButton-root { min-height: 46px; background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgba(var(--nb-hi-rgb),.8) !important; }
+html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemButton-root:active { background: rgba(var(--nb-hi-rgb),.08) !important; }
+html body:not(#_a#_b) .MuiDrawer-modal .MuiListItemIcon-root { color: rgba(var(--nb-hi-rgb),.58) !important; }
+html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected { color: var(--nb-hi) !important; }
+html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected .MuiListItemIcon-root { color: color-mix(in srgb, var(--nb-a1) 72%, var(--nb-hi)) !important; }
 html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected .MuiListItemText-primary { font-weight: 600 !important; }
-html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--nb-a1) 72%, #fff); }
+html body:not(#_a#_b) .MuiDrawer-modal .Mui-selected::after { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--nb-a1) 72%, var(--nb-hi)); }
 html body:not(#_a#_b) .MuiDrawer-modal > .MuiDrawer-paper { outline: none !important; overflow-x: hidden !important; }
 html body:not(#_a#_b) header.MuiAppBar-root .MuiAvatar-root { width: 34px !important; height: 34px !important; }
 
@@ -220,16 +228,16 @@ html body:not(#_a#_b) :is(#quickConnectPreferencesPage, #userProfilePage) > .pad
 html body:not(#_a#_b) #quickConnectPreferencesPage form,
 html body:not(#_a#_b) #userProfilePage .updatePasswordForm {
   width: 100% !important; max-width: 460px !important; margin: 0 auto !important; box-sizing: border-box !important; padding: 28px !important;
-  border: 1px solid rgba(255,255,255,.09); border-radius: 22px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(var(--nb-hi-rgb),.09); border-radius: 22px; background: rgba(var(--nb-hi-rgb),.03);
 }
 html body:not(#_a#_b) #quickConnectPreferencesPage .sectionTitle { margin: 0 0 10px !important; text-align: center; font-size: 20px !important; font-weight: 700 !important; }
-html body:not(#_a#_b) #quickConnectPreferencesPage .sectionTitle + div { margin-bottom: 22px; text-align: center; line-height: 1.5; color: rgba(255,255,255,.72); }
+html body:not(#_a#_b) #quickConnectPreferencesPage .sectionTitle + div { margin-bottom: 22px; text-align: center; line-height: 1.5; color: rgba(var(--nb-hi-rgb),.72); }
 html body:not(#_a#_b) #quickConnectPreferencesPage .button-submit { margin-bottom: 0 !important; }
 html body:not(#_a#_b) #txtQuickConnectCode { height: 48px !important; text-align: center; font-size: 20px !important; letter-spacing: .18em; }
 /* Profile: picture, name and button stacked in the middle, password card below */
 html body:not(#_a#_b) #userProfilePage .readOnlyContent { width: 100% !important; max-width: 460px !important; margin: 0 auto 22px !important; padding: 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; }
 html body:not(#_a#_b) #userProfilePage .readOnlyContent > div:not(.imagePlaceHolder) { margin: 12px 0 0 !important; width: 100%; text-align: center; }
-html body:not(#_a#_b) #userProfilePage .imagePlaceHolder { flex: none !important; width: 112px !important; height: 112px !important; margin: 0 !important; border-radius: 50%; overflow: hidden; background-color: rgba(255,255,255,.06); box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+html body:not(#_a#_b) #userProfilePage .imagePlaceHolder { flex: none !important; width: 112px !important; height: 112px !important; margin: 0 !important; border-radius: 50%; overflow: hidden; background-color: rgba(var(--nb-hi-rgb),.06); box-shadow: 0 0 0 1px rgba(var(--nb-hi-rgb),.16); }
 html body:not(#_a#_b) #userProfilePage .imagePlaceHolder > * { width: 100% !important; height: 100% !important; }
 html body:not(#_a#_b) #userProfilePage #image { background-size: cover !important; background-position: center !important; border-radius: 50%; }
 html body:not(#_a#_b) #userProfilePage .username { font-size: 24px !important; font-weight: 700 !important; line-height: 1.25 !important; overflow-wrap: anywhere; }

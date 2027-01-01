@@ -1,12 +1,12 @@
-html,body{background:#0b0b0d}
+html,body{background:var(--nb-bg,#0b0b0d)}
 .splashLogo{width:92px!important;height:92px!important;top:calc(50% - 15px)!important;animation:mg-breathe 2.6s ease-in-out infinite!important}
-.bar-loading{background:#0b0b0d!important;transition:opacity .45s ease!important}
+.bar-loading{background:var(--nb-bg,#0b0b0d)!important;transition:opacity .45s ease!important}
 .bar-loading .loader-content{width:148px!important;gap:28px!important}
 .bar-loading h1,.bar-loading h1 div{width:92px!important;height:92px!important;max-height:none!important}
 .bar-loading h1{margin:0 auto!important;animation:mg-breathe 2.6s ease-in-out infinite}
 .bar-loading .splashLogo{position:static!important;transform:none!important;animation:none!important}
-.bar-loading .progress-container{width:148px!important;height:3px!important;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.1)!important;display:flex}
-.bar-loading .progress-bar{height:3px!important;border-radius:3px!important;background:var(--mg-accent,#8b5cf6)!important}
+.bar-loading .progress-container{width:148px!important;height:3px!important;border-radius:3px;overflow:hidden;background:rgba(var(--nb-hi-rgb),.1)!important;display:flex}
+.bar-loading .progress-bar{height:3px!important;border-radius:3px!important;background:var(--nb-a1,#8b5cf6)!important}
 .bar-loading .progress-gap{width:0!important}
 .bar-loading .unfilled-bar{height:3px!important;background:transparent!important}
 @keyframes mg-breathe{0%,100%{opacity:.72}50%{opacity:1}}

@@ -1,0 +1,68 @@
+/* COLOURS: one block for each theme in a person's Display settings. moonglass.js puts its id in html[data-mg].
+   Dark is the original look and also covers any theme not listed here. The accent picked in the settings wins over these. */
+:root {
+  --nb-scheme: dark; --nb-hi: #fff; --nb-hi-rgb: 255,255,255;           /* strongest text, and the faint layer laid over surfaces */
+  --nb-bg: #0b0b0d; --nb-bg-rgb: 11,11,13; --nb-surface-3: #26262e; --nb-soft: #c9c9d2;
+  --nb-pane-rgb: 20,20,26; --nb-bar-rgb: 14,14,18; --nb-bar-a: .38;    /* floating panels; top bar and its opacity */
+  --nb-strip: rgba(255,255,255,.055); --nb-strip-home: rgba(0,0,0,.3); /* capsules inside the top bar */
+  --nb-shade: 1;                                                       /* strength of shadows */
+  --nb-veil-page: .78; --nb-veil-item: .55; --nb-veil-login: .82;      /* how much artwork behind a page is covered */
+  --nb-link: #cbb8ff; --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24;
+}
+/* Light: cool white glass */
+html[data-mg="light"] {
+  --nb-bg: #f4f4f8; --nb-bg-rgb: 244,244,248; --nb-surface: #ffffff; --nb-surface-2: #eaeaf0; --nb-surface-3: #dedee7;
+  --nb-text: #18181f; --nb-soft: #3b3b46; --nb-muted: #5e5e6b; --nb-accent: #18181f; --nb-link: #6d28d9;
+  --nb-a1: #7c3aed; --nb-a1-rgb: 124,58,237; --nb-on-accent: #ffffff; --nb-a2: #0c6478; --nb-a2-rgb: 12,100,120;
+  --nb-pane-rgb: 255,255,255; --nb-bar-rgb: 255,255,255; --nb-glass: rgba(255,255,255,.72); --nb-line: rgba(12,12,18,.11);
+  --nb-good: #047857; --nb-bad: #b91c1c; --nb-star: #955400;
+  --nb-scheme: light; --nb-hi: #0c0c12; --nb-hi-rgb: 12,12,18; --nb-bar-a: .78; --nb-strip: rgba(12,12,18,.06); --nb-strip-home: rgba(12,12,18,.06);
+  --nb-shade: .3; --nb-veil-page: .86; --nb-veil-item: .3; --nb-veil-login: .84;
+}
+/* Apple TV: silver blue, with its blue for buttons */
+html[data-mg="appletv"] {
+  --nb-bg: #d9e7ee; --nb-bg-rgb: 217,231,238; --nb-surface: #f5f9fb; --nb-surface-2: #e2ebf0; --nb-surface-3: #d2dfe6;
+  --nb-text: #14202a; --nb-soft: #33434f; --nb-muted: #4b5b67; --nb-accent: #14202a; --nb-link: #0058b0;
+  --nb-a1: #0068d1; --nb-a1-rgb: 0,104,209; --nb-on-accent: #ffffff; --nb-a2: #0b6b75; --nb-a2-rgb: 11,107,117;
+  --nb-pane-rgb: 248,251,253; --nb-bar-rgb: 244,249,252; --nb-glass: rgba(248,251,253,.72); --nb-line: rgba(12,12,18,.11);
+  --nb-good: #04694d; --nb-bad: #b01a1a; --nb-star: #8a4f00;
+  --nb-scheme: light; --nb-hi: #0c0c12; --nb-hi-rgb: 12,12,18; --nb-bar-a: .78; --nb-strip: rgba(12,12,18,.06); --nb-strip-home: rgba(12,12,18,.06);
+  --nb-shade: .3; --nb-veil-page: .86; --nb-veil-item: .3; --nb-veil-login: .84;
+}
+/* Blue Radiance: deep sea blue, lit from above */
+html[data-mg="blueradiance"] {
+  --nb-bg: #031a36; --nb-bg-rgb: 3,26,54; --nb-surface: #08264a; --nb-surface-2: #0f335f; --nb-surface-3: #164072;
+  --nb-text: #eaf3fc; --nb-soft: #c3d6ea; --nb-muted: #93b0cf; --nb-accent: #eaf3fc; --nb-link: #8fdcff;
+  --nb-a1: #0a78ba; --nb-a1-rgb: 10,120,186; --nb-on-accent: #ffffff; --nb-a2: #4cc9ff; --nb-a2-rgb: 76,201,255;
+  --nb-pane-rgb: 6,32,63; --nb-bar-rgb: 3,24,49; --nb-glass: rgba(6,32,63,.72); --nb-line: rgba(255,255,255,.1);
+  --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24;
+  --nb-bar-a: .5; --nb-strip: rgba(255,255,255,.07); --nb-shade: .75; --nb-veil-login: .6;
+  --nb-art: radial-gradient(90% 70% at 50% -10%, rgba(18,122,190,.5), transparent 70%), radial-gradient(60% 60% at 100% 100%, rgba(64,40,110,.35), transparent 70%);
+}
+/* Purple Haze: violet in the middle, blue at the edges */
+html[data-mg="purplehaze"] {
+  --nb-bg: #170a26; --nb-bg-rgb: 23,10,38; --nb-surface: #24123a; --nb-surface-2: #331b50; --nb-surface-3: #422566;
+  --nb-text: #f8f4fe; --nb-soft: #dccdec; --nb-muted: #b6a3cc; --nb-accent: #f8f4fe; --nb-link: #e3b5f7;
+  --nb-a1: #a93fd1; --nb-a1-rgb: 169,63,209; --nb-on-accent: #ffffff; --nb-a2: #48d3d8; --nb-a2-rgb: 72,211,216;
+  --nb-pane-rgb: 31,16,51; --nb-bar-rgb: 21,8,34; --nb-glass: rgba(31,16,51,.72); --nb-line: rgba(255,255,255,.1);
+  --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24;
+  --nb-bar-a: .5; --nb-strip: rgba(255,255,255,.07); --nb-shade: .75; --nb-veil-login: .6;
+  --nb-art: radial-gradient(55% 90% at 0% 40%, rgba(10,45,140,.5), transparent 75%), radial-gradient(55% 90% at 100% 60%, rgba(10,45,140,.4), transparent 75%), radial-gradient(70% 70% at 60% 0%, rgba(150,40,160,.34), transparent 75%);
+}
+/* WMC: Windows Media Center blue, so the buttons are light with dark text */
+html[data-mg="wmc"] {
+  --nb-bg: #0a2a55; --nb-bg-rgb: 10,42,85; --nb-surface: #0e3468; --nb-surface-2: #16427f; --nb-surface-3: #1f5196;
+  --nb-text: #eef5fd; --nb-soft: #cadbee; --nb-muted: #a3bddb; --nb-accent: #eef5fd; --nb-link: #a9e0ff;
+  --nb-a1: #6ccbff; --nb-a1-rgb: 108,203,255; --nb-on-accent: #04203f; --nb-a2: #a6e36e; --nb-a2-rgb: 166,227,110;
+  --nb-pane-rgb: 11,44,90; --nb-bar-rgb: 8,36,74; --nb-glass: rgba(11,44,90,.72); --nb-line: rgba(255,255,255,.1);
+  --nb-good: #4ade80; --nb-bad: #fecaca; --nb-star: #fbbf24;
+  --nb-bar-a: .5; --nb-strip: rgba(255,255,255,.07); --nb-shade: .75; --nb-veil-login: .6;
+  --nb-art: linear-gradient(to bottom, rgba(6,32,72,.6), rgba(17,98,164,.55) 55%, rgba(3,33,95,.6));
+}
+/* Jellyfin's own colours follow along, for the parts Moonglass does not draw itself and for signing in, where Jellyfin always uses the server's default theme */
+html[data-mg]:not([data-mg="dark"]) {
+  --jf-palette-primary-main: var(--nb-a1); --jf-palette-primary-dark: var(--nb-a1); --jf-palette-primary-contrastText: var(--nb-on-accent); --jf-palette-secondary-main: var(--nb-a1);
+  --jf-palette-text-primary: var(--nb-text); --jf-palette-text-secondary: var(--nb-soft); --jf-palette-divider: var(--nb-line);
+  --jf-palette-background-default: var(--nb-bg); --jf-palette-background-paper: var(--nb-surface);
+  --mb-text: var(--nb-text); --mb-muted: var(--nb-muted); --mb-panel: rgba(var(--nb-pane-rgb),.94); --mb-card: rgba(var(--nb-pane-rgb),.6); /* the banner's own settings */
+}

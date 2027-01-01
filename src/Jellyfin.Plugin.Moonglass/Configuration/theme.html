@@ -9,12 +9,12 @@
                 <h2 class="sectionTitle">Moonglass</h2>
                 <div class="checkboxContainer checkboxContainer-withDescription">
                     <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableTheme" /><span>Use the Moonglass theme</span></label>
-                    <div class="fieldDescription checkboxFieldDescription">Turn this off to go back to Jellyfin's own look. The home banner has its own switch.</div>
+                    <div class="fieldDescription checkboxFieldDescription">Everyone keeps the theme picked in their own Display settings, in Moonglass colours. Turn this off to go back to Jellyfin's own look. The home banner has its own switch.</div>
                 </div>
                 <div class="inputContainer">
                     <label class="inputLabel" for="AccentColor" style="display: block; margin-bottom: .5em;">Accent colour</label>
-                    <input type="color" id="AccentColor" style="display: block; width: 72px; height: 44px; padding: 4px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: transparent; cursor: pointer;" />
-                    <div class="fieldDescription">Used for main buttons, highlights and the loading ring. The original is #8b5cf6.</div>
+                    <input type="color" id="AccentColor" style="display: block; width: 72px; height: 44px; padding: 4px; border: 1px solid rgba(var(--nb-hi-rgb, 255, 255, 255),.15); border-radius: 12px; background: transparent; cursor: pointer;" />
+                    <div class="fieldDescription">Used for main buttons, highlights and the loading ring. Leave it at #8b5cf6 and each theme (Light, Purple Haze, WMC and so on) uses a colour of its own; any other colour is used in all of them.</div>
                 </div>
                 <div class="checkboxContainer checkboxContainer-withDescription">
                     <label class="emby-checkbox-label"><input is="emby-checkbox" type="checkbox" id="EnableLoadingStyle" /><span>Style the start-up screen</span></label>

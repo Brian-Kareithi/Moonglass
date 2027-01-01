@@ -386,7 +386,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track, .mdl-switch.is-checked .mdl-switch__track { background: var(--nb-a1) !important; opacity: 1 !important; }
 .MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--nb-a1) !important; }
 .emby-checkbox:checked + span + .checkboxOutline { background: var(--nb-grad) !important; border-color: transparent !important; }
-.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon-checked { color: var(--nb-hi) !important; }
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon-checked { color: var(--nb-on-accent) !important; }
 .alphaPickerButton-selected, .alphaPickerButton:hover { background: var(--nb-grad) !important; color: var(--nb-on-accent) !important; }
 .MuiTabs-indicator { background: var(--nb-grad) !important; }
 .MuiFilledInput-root.Mui-focused, .MuiOutlinedInput-root.Mui-focused, .emby-input:focus, .emby-select:focus { border-color: rgba(var(--nb-a1-rgb),.7) !important; box-shadow: 0 0 0 3px rgba(var(--nb-a1-rgb),.18); }
@@ -1213,7 +1213,7 @@ html.layout-desktop body:not(:has(.backdropImage.displayingBackdropImage)) .item
   .nbHero-bg { transform: none !important; transition: none !important; }
 }
 /* Reproduciendo: la barra superior de Jellyfin 12 sigue siendo MuiAppBar (sin .osdHeader) y dejaba una raya gris (#5, arreglo de tcvdh) */
-body:has(#videoOsdPage) header.MuiAppBar-root {
+body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root {
   background: transparent !important; border: none !important; box-shadow: none !important;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }

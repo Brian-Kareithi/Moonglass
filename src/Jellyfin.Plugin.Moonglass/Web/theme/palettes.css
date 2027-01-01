@@ -57,12 +57,12 @@ html[data-mg="wmc"] {
   --nb-pane-rgb: 11,44,90; --nb-bar-rgb: 8,36,74; --nb-glass: rgba(11,44,90,.72); --nb-line: rgba(255,255,255,.1);
   --nb-good: #4ade80; --nb-bad: #fecaca; --nb-star: #fbbf24;
   --nb-bar-a: .5; --nb-strip: rgba(255,255,255,.07); --nb-shade: .75; --nb-veil-login: .6;
-  --nb-art: linear-gradient(to bottom, rgba(6,32,72,.6), rgba(17,98,164,.55) 55%, rgba(3,33,95,.6));
+  --nb-art: radial-gradient(130% 75% at 50% 55%, rgba(23,110,184,.42), transparent 75%);
 }
 /* Jellyfin's own colours follow along, for the parts Moonglass does not draw itself and for signing in, where Jellyfin always uses the server's default theme */
 html[data-mg]:not([data-mg="dark"]) {
   --jf-palette-primary-main: var(--nb-a1); --jf-palette-primary-dark: var(--nb-a1); --jf-palette-primary-contrastText: var(--nb-on-accent); --jf-palette-secondary-main: var(--nb-a1);
   --jf-palette-text-primary: var(--nb-text); --jf-palette-text-secondary: var(--nb-soft); --jf-palette-divider: var(--nb-line);
-  --jf-palette-background-default: var(--nb-bg); --jf-palette-background-paper: var(--nb-surface);
-  --mb-text: var(--nb-text); --mb-muted: var(--nb-muted); --mb-panel: rgba(var(--nb-pane-rgb),.94); --mb-card: rgba(var(--nb-pane-rgb),.6); /* the banner's own settings */
+  --jf-palette-background-default: var(--nb-bg); --jf-palette-background-paper: var(--nb-surface); --jf-palette-background-defaultImage: var(--nb-art, none);
+  --mb-text: var(--nb-text); --mb-muted: var(--nb-muted); --mb-panel: rgba(var(--nb-pane-rgb),.94); --mb-card: rgba(var(--nb-pane-rgb),.6); --mb-field: var(--nb-surface-2); --mb-hover: var(--nb-surface-3); --mb-on: var(--nb-on-accent); --mb-warn: var(--nb-star); /* the banner's own settings */
 }

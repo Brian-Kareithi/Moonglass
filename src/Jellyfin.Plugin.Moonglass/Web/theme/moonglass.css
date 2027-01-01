@@ -30,21 +30,21 @@ html body.media-bar-mobile-16-9 .backdrop-container, html body.media-bar-mobile-
 
 /* player: no bars behind the title or the controls, just a shadow so they stay readable */
 .videoOsdBottom, .osdHeader, .skinHeader.osdHeader { background: none !important; }
-.videoOsdBottom, .osdHeader, body:has(#videoOsdPage) header.MuiAppBar-root { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6); }
+.videoOsdBottom, .osdHeader, body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root { text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 12px rgba(0,0,0,.6); }
 .videoOsdBottom .paper-icon-button-light:not(.btnPause) .material-icons, .osdHeader .material-icons,
-body:has(#videoOsdPage) header.MuiAppBar-root svg { filter: drop-shadow(0 1px 3px rgba(0,0,0,.85)); }
+body:has(#videoOsdPage:not(.hide)) header.MuiAppBar-root svg { filter: drop-shadow(0 1px 3px rgba(0,0,0,.85)); }
 .videoOsdBottom .osdPositionText, .videoOsdBottom .osdDurationText, .videoOsdBottom .endsAtText, .videoOsdBottom .osdMediaInfo { color: #fff !important; }
 .videoOsdBottom .mdl-slider-background-flex { background: rgba(255,255,255,.45) !important; box-shadow: 0 0 4px rgba(0,0,0,.6); }
 /* top bar: a floating, rounded, see-through bar */
-body:not(:has(#videoOsdPage)):not(:has(.MuiDrawer-docked)) header.MuiAppBar-root {
+body:not(:has(#videoOsdPage:not(.hide))):not(:has(.MuiDrawer-docked)) header.MuiAppBar-root {
   top: 10px !important; left: 12px !important; right: 12px !important; width: auto !important; margin: 0 !important;
   border: 1px solid rgba(var(--nb-hi-rgb),.1) !important; border-radius: 20px !important;
   background: rgba(var(--nb-bar-rgb),var(--nb-bar-a)) !important; box-shadow: 0 8px 28px rgba(0,0,0,calc(.35 * var(--nb-shade))) !important;
   -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important;
 }
 /* leave room for the gap above the floating bar */
-body:not(:has(#videoOsdPage)) .page.mainAnimatedPage:not(.homePage):not(.itemDetailPage) { padding-top: 16px !important; }
-body:not(:has(#videoOsdPage)) .absolutePageTabContent.tvguide { top: 16px !important; }
+body:not(:has(#videoOsdPage:not(.hide))) .page.mainAnimatedPage:not(.homePage):not(.itemDetailPage) { padding-top: 16px !important; }
+body:not(:has(#videoOsdPage:not(.hide))) .absolutePageTabContent.tvguide { top: 16px !important; }
 
 /* ADMIN PAGES: moonglass.js puts html.mg-admin on these */
 html.mg-admin body, html.mg-admin .MuiTypography-root, html.mg-admin .MuiButtonBase-root, html.mg-admin .MuiInputBase-root,
@@ -145,17 +145,33 @@ html body:not(#_a#_b) .forgotPasswordForm button[type="submit"], html body:not(#
 #selectServerPage .cardBox { margin-left: 9px !important; margin-right: 9px !important; }
 
 /* NAVBAR BUTTONS: capsule groups on PC, plain and quiet on phones. Never on the player. */
-/* Themes with a glow behind the page, and light themes over video */
+/* OTHER THEMES THAN DARK: what the colours in palettes.css cannot do alone */
 html[data-mg]:not([data-mg="dark"]) .backgroundContainer:not(.backgroundContainer-transparent):not(.withBackdrop) { background: var(--nb-art, none), var(--nb-bg) !important; }
-html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) body:has(#videoOsdPage:not(.hide)) {
-  --nb-scheme: dark; --nb-text: #ececf1; --nb-soft: #c9c9d2; --nb-muted: #b4b4c0; --nb-hi: #fff; --nb-hi-rgb: 255,255,255; --nb-line: rgba(255,255,255,.07);
-  --nb-bg: #0b0b0d; --nb-bg-rgb: 11,11,13; --nb-surface: #141418; --nb-surface-2: #1c1c22; --nb-surface-3: #26262e; --nb-pane-rgb: 20,20,26; --nb-bar-rgb: 14,14,18;
-  --nb-glass: rgba(28,28,34,.62); --nb-shade: 1; --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24; color: var(--nb-text);
+html[data-mg]:not([data-mg="dark"]) .detailRibbon { color: var(--nb-text) !important; }
+html[data-mg]:not([data-mg="dark"]) :is(.itemMiscInfo, .listItemMediaInfo) .mediaInfoOfficialRating { background: transparent !important; color: inherit !important; }
+html[data-mg]:not([data-mg="dark"]) header .MuiAvatar-colorDefault { color: var(--nb-on-accent) !important; }
+html[data-mg]:not([data-mg="dark"]).mg-admin .MuiAvatar-root > svg { color: inherit !important; }
+html[data-mg]:not([data-mg="dark"]).mg-admin header .MuiAvatar-root { color: var(--nb-hi) !important; }
+html.mg-admin body:not(#_a#_b) main .MuiChip-colorPrimary .MuiChip-label { color: var(--nb-on-accent) !important; }
+html.mg-admin body:not(#_a#_b) .page .raised.button-submit :is(span, .material-icons) { color: var(--nb-on-accent) !important; }
+html[data-mg]:not([data-mg="dark"]) .button-accent-flat { color: var(--nb-link) !important; }
+html[data-mg]:not([data-mg="dark"]) .jstree .jstree-clicked, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-clicked { background: rgba(var(--nb-a1-rgb),.3) !important; color: var(--nb-hi) !important; }
+html[data-mg]:not([data-mg="dark"]) .jstree .jstree-hovered, html[data-mg]:not([data-mg="dark"]) .jstree .jstree-wholerow-hovered { background: rgba(var(--nb-a1-rgb),.14) !important; color: var(--nb-hi) !important; }
+/* Light themes: white pictures on buttons and device cards turn dark */
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) :is(.media-bar-settings-button img, main img[src*="img/devices/"]) { filter: brightness(0) opacity(.75) !important; }
+/* Light themes: whatever lies over video or artwork stays white on dark (the player, the top of an item's page, the first title on the home banner) */
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) body:has(#videoOsdPage:not(.hide)),
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]).layout-desktop .itemDetailPage :is(.itemBackdrop, .detailRibbon) {
+  --nb-scheme: dark; --nb-text: #ececf1; --nb-soft: #c9c9d2; --nb-muted: #c4c4ce; --nb-hi: #fff; --nb-hi-rgb: 255,255,255; --nb-line: rgba(255,255,255,.14);
+  --nb-bg: #14141a; --nb-bg-rgb: 20,20,26; --nb-surface: #1c1c24; --nb-surface-2: #26262f; --nb-surface-3: #30303a; --nb-pane-rgb: 20,20,26; --nb-bar-rgb: 14,14,18;
+  --nb-glass: rgba(28,28,34,.62); --nb-shade: 1; --nb-veil-item: .55; --nb-good: #34d399; --nb-bad: #fca5a5; --nb-star: #fbbf24; color: var(--nb-text);
 }
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]).layout-desktop body:has(.itemDetailPage.noBackdropTransparency:not(.hide)) .backgroundContainer.withBackdrop { background: rgba(20,20,26,.55) !important; }
+html[data-mg]:is([data-mg="light"], [data-mg="appletv"]) body:has(#slides-container) .homeSectionsContainer > .verticalSection:first-child .sectionTitle { color: #fff !important; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
 
 body { --nv-strip: var(--nb-strip); }
 body:has(.homePage:not(.hide)) { --nv-strip: var(--nb-strip-home); }
-body:has(#videoOsdPage) { --nv-strip: transparent; }
+body:has(#videoOsdPage:not(.hide)) { --nv-strip: transparent; }
 /* text and icons bright enough to read over the banner */
 html body:not(#_a#_b) header.MuiAppBar-root .MuiToolbar-root > .MuiStack-root > :is(a, button):not(:first-child) {
   height: 34px !important; min-height: 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 999px !important;

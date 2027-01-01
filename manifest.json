@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/Brian-Kareithi/Moonglass/main/docs/logo.png",
     "versions": [
       {
+        "version": "1.0.3.0",
+        "changelog": "The theme picked in Display settings now gets matching Moonglass colours",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Brian-Kareithi/Moonglass/releases/download/v1.0.3.0/moonglass_1.0.3.0.zip",
+        "checksum": "04111e895d8fbd4a2c9279999951b8e5",
+        "timestamp": "2027-01-01T20:15:28Z"
+      },
+      {
         "version": "1.0.2.0",
         "changelog": "New skip button, and fixes for the item details page",
         "targetAbi": "12.0.0.0",

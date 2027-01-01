@@ -5,7 +5,7 @@
     <RootNamespace>Jellyfin.Plugin.Moonglass</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.5.0</Version>
+    <Version>1.0.6.0</Version>
     <Authors>Brian Kareithi</Authors>
     <Title>Moonglass</Title>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>

@@ -30,7 +30,8 @@ Moonglass is a normal Jellyfin plugin. It needs no other plugins, changes none o
 | **Home banner** | A full-width slideshow of your own library, with trailers if you want them. |
 | **Clean player** | No dark blocks behind the title or the controls. |
 | **Matching pages** | Login, Quick Connect, profile, settings, start-up screen and the whole admin dashboard. |
-| **Flat colours** | No gradients, and an accent colour you can change. |
+| **Every Jellyfin theme** | Dark, Light, Apple TV, Blue Radiance, Purple Haze and WMC each have their own colours, from the login page to the dashboard. |
+| **Your accent** | Flat buttons and highlights, in a colour you can change. |
 | **Live TV on Channels** | Opens on Channels instead of Programs by default. You can turn this off, and people can choose their own start page. |
 
 ## Install
@@ -57,8 +58,14 @@ Both pages are in the dashboard's side menu, under Plugins. Refresh the browser 
 
 | Page | What it changes |
 |---|---|
-| **Moonglass** | Theme on or off, accent colour, start-up screen, admin pages, Live TV start page |
+| **Moonglass** | Moonglass on or off, accent colour, start-up screen, admin pages, Live TV start page |
 | **Moonglass banner** | What the banner shows, trailers, timing and layout |
+
+### Choosing a theme
+
+Each person picks one under **Settings → Display → Theme**, and reloads the page. The dashboard has its own choice just below, **Server Dashboard theme**. The login page keeps the theme last used in that browser.
+
+While the accent is the original `#8b5cf6`, each theme uses a colour of its own. Pick any other accent and all of them use it.
 
 ## Screenshots
 

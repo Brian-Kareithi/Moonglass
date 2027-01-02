@@ -73,10 +73,16 @@ html.mg-admin .appfooter { background: transparent !important; }
 /* user cards were cut off at the bottom */
 html.mg-admin .userProfilesPage .card { contain: none !important; overflow: visible !important; }
 html.mg-admin .userProfilesPage .cardBox { height: auto !important; margin-bottom: 14px !important; }
-/* side menu and floating bar */
-html.mg-admin .MuiDrawer-docked .MuiDrawer-paper { background: var(--nb-surface) !important; }
+/* side menu and top bar: two floating, rounded panels with the same gaps */
+html.mg-admin .MuiDrawer-docked .MuiDrawer-paper {
+  top: 10px !important; left: 12px !important; bottom: 12px !important; height: auto !important; overflow-x: hidden !important; scrollbar-width: none;
+  border: 1px solid rgba(var(--nb-hi-rgb),.1) !important; border-radius: 20px !important; background: var(--nb-surface) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,calc(.35 * var(--nb-shade))) !important;
+}
+html.mg-admin .MuiDrawer-docked .MuiDrawer-paper::-webkit-scrollbar { display: none; }   /* its square track would cut the corners */
+html.mg-admin body:has(.MuiDrawer-docked) .mainAnimatedPage:not(.metadataEditorPage) { left: 252px !important; }
 html.mg-admin body:has(.MuiDrawer-docked) header.MuiAppBar-root {
-  top: 10px !important; left: 252px !important; right: 12px !important; width: auto !important; margin: 0 !important;
+  top: 10px !important; left: 264px !important; right: 12px !important; width: auto !important; margin: 0 !important;
   border: 1px solid rgba(var(--nb-hi-rgb),.1) !important; border-radius: 20px !important; background: rgba(var(--nb-bar-rgb),var(--nb-bar-a)) !important;
   box-shadow: 0 8px 28px rgba(0,0,0,calc(.35 * var(--nb-shade))) !important; -webkit-backdrop-filter: blur(18px) saturate(140%) !important; backdrop-filter: blur(18px) saturate(140%) !important;
 }

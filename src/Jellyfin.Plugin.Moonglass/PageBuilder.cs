@@ -29,14 +29,12 @@ public static partial class PageBuilder
 
         if (config.EnableTheme)
         {
-            // The colours come first, with the theme last used in this browser, so nothing starts in the wrong one.
-            head.Append("<style id=\"mg-vars\">").Append(Resource("theme/palettes.css")).Append(AccentCss(config)).Append("</style>");
-            head.Append("<script>try{document.documentElement.dataset.mg=localStorage.getItem('moonglass-theme')||'dark'}catch(e){}</script>");
+            head.Append(Colours(config));
 
             if (config.EnableLoadingStyle)
             {
                 // Inline, so the very first thing on screen already has the right look.
-                head.Append("<style id=\"mg-boot\">").Append(Resource("theme/boot.css")).Append("</style>");
+                head.Append("<style id=\"mg-boot\">").Append(Resource("theme/boot.css")).Append(Resource("theme/wait.css")).Append("</style>");
             }
 
             // The logo's file name changes with every Jellyfin version, so it is looked up.
@@ -61,7 +59,27 @@ public static partial class PageBuilder
         return InsertBefore(InsertBefore(page, "</head>", head.ToString()), "</body>", body.ToString());
     }
 
+    /// <summary>Puts the one line Jellyfin answers with while it is starting in the middle of a page that matches the theme.</summary>
+    /// <param name="message">Jellyfin's answer.</param>
+    public static string WaitingPage(string message)
+    {
+        var config = Config;
+        if (!config.EnableTheme || !config.EnableLoadingStyle || message.Contains('<', StringComparison.Ordinal))
+        {
+            return message;
+        }
+
+        return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Jellyfin</title>"
+            + Colours(config) + "<style>" + Resource("theme/wait.css") + "</style></head>"
+            + "<body class=\"mg-wait\"><div role=\"status\">" + message + "</div></body></html>";
+    }
+
     public static string ThemeCss() => Resource("theme/nebula.css") + "\n" + Resource("theme/moonglass.css") + "\n" + AccentCss(Config);
+
+    /// <summary>The colours come first, with the theme last used in this browser, so nothing starts in the wrong one.</summary>
+    private static string Colours(PluginConfiguration config)
+        => "<style id=\"mg-vars\">" + Resource("theme/palettes.css") + AccentCss(config) + "</style>"
+            + "<script>try{document.documentElement.dataset.mg=localStorage.getItem('moonglass-theme')||'dark'}catch(e){}</script>";
 
     /// <summary>The accent colour. The original one is for Dark only, because the other themes have their own; a chosen one is for all of them.</summary>
     private static string AccentCss(PluginConfiguration config)

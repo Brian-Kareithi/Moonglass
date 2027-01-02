@@ -1000,7 +1000,7 @@
         return;
       }
 
-      const loginFormLoaded = document.querySelector(".manualLoginForm");
+      const loginFormLoaded = document.querySelector(".manualLoginForm, #connectionErrorPage");
       const activeTab = document.querySelector(".pageTabContent.is-active");
 
       if (loginFormLoaded) {

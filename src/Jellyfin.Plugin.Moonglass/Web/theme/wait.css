@@ -1,0 +1,23 @@
+/* WAITING PAGES: "Server Unavailable" and "Jellyfin Server is loading", in the middle of the screen.
+   Put inside the page itself, because the server cannot send the theme's stylesheet while it is starting. */
+body:has(#connectionErrorPage) header.MuiAppBar-root { display: none !important; }
+html body:not(#_a#_b) #connectionErrorPage:not(.hide), .mg-wait {
+  position: fixed !important; inset: 0 !important; width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 24px 16px !important; box-sizing: border-box;
+  display: flex !important; flex-direction: column; overflow-y: auto !important; text-align: center;
+}
+html body:not(#_a#_b) #connectionErrorPage > div, .mg-wait > div {
+  width: 100% !important; max-width: 460px !important; margin: auto !important; padding: 0 !important; box-sizing: border-box;
+}
+#connectionErrorPage > div::before {
+  content: ""; display: block; width: 72px; height: 72px; margin: 0 auto 24px; background: var(--mg-logo, none) center / contain no-repeat;
+}
+#connectionErrorPage h1 { margin: 0 0 12px !important; font-size: 1.6em !important; font-weight: 700 !important; letter-spacing: -.02em; }
+#connectionErrorPage p { margin: 0 auto !important; line-height: 1.55; opacity: .8; }
+#connectionErrorPage .emby-button { margin: 24px 6px 0 !important; }
+.mg-wait { background: var(--nb-bg); color: var(--nb-text, #ececf1); font: 500 17px/1.55 'Inter Variable', 'Inter', system-ui, sans-serif; }
+.mg-wait > div::before {
+  content: ""; display: block; width: 44px; height: 44px; margin: 0 auto 24px; box-sizing: border-box;
+  border: 3px solid rgba(var(--nb-hi-rgb),.1); border-top-color: var(--nb-a1); border-radius: 50%; animation: mg-wait-spin .85s linear infinite;
+}
+@keyframes mg-wait-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mg-wait > div::before { animation-duration: 2.4s; } }

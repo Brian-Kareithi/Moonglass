@@ -1,7 +1,9 @@
 using System.Text;
+using MediaBrowser.Controller;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace Jellyfin.Plugin.Moonglass;
@@ -27,9 +29,16 @@ public class IndexPageFilter(ILogger<IndexPageFilter> logger) : IStartupFilter
                 || path.EndsWith("/web/index.html", StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>While Jellyfin is starting, it answers a person opening a page with one line of bare text.</summary>
+    private static bool IsPageWhileStarting(HttpContext context)
+        => HttpMethods.IsGet(context.Request.Method)
+            && context.Request.Headers.Accept.ToString().Contains("text/html", StringComparison.OrdinalIgnoreCase)
+            && context.RequestServices.GetService<IServerApplicationHost>() is { CoreStartupHasCompleted: false };
+
     private async Task Handle(HttpContext context, RequestDelegate next)
     {
-        if (!IsIndexPage(context.Request))
+        var isIndexPage = IsIndexPage(context.Request);
+        if (!isIndexPage && !IsPageWhileStarting(context))
         {
             await next(context).ConfigureAwait(false);
             return;
@@ -58,11 +67,13 @@ public class IndexPageFilter(ILogger<IndexPageFilter> logger) : IStartupFilter
 
         var bytes = buffer.ToArray();
         var isHtml = context.Response.ContentType?.StartsWith("text/html", StringComparison.OrdinalIgnoreCase) == true;
-        if (context.Response.StatusCode == StatusCodes.Status200OK && isHtml)
+        var isWaiting = context.Response.StatusCode == StatusCodes.Status503ServiceUnavailable;
+        if (isHtml && (isWaiting || (isIndexPage && context.Response.StatusCode == StatusCodes.Status200OK)))
         {
             try
             {
-                bytes = Encoding.UTF8.GetBytes(PageBuilder.AddTo(Encoding.UTF8.GetString(bytes), folder));
+                var page = Encoding.UTF8.GetString(bytes);
+                bytes = Encoding.UTF8.GetBytes(isWaiting ? PageBuilder.WaitingPage(page) : PageBuilder.AddTo(page, folder));
                 context.Response.ContentLength = bytes.Length;
                 context.Response.Headers.Remove("ETag");
                 context.Response.Headers.Remove("Last-Modified");
